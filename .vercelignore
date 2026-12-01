@@ -1,0 +1,6 @@
+node_modules
+dist
+.git
+.vscode
+src/assets/projetos/tambor_de_crioulamirim/videotambormirim-completo.mp4
+*.log

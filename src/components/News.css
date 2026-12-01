@@ -1,0 +1,367 @@
+/* ============================================================
+   SEÇÃO NOTÍCIAS - Coletivo Mulheres Negras da Periferia
+   Faixa Editorial Compacta com Cards de Matérias Reais
+   ============================================================ */
+
+.cmn-news {
+  position: relative;
+  width: 100%;
+  background-color: #F5F2ED;
+  color: var(--cmn-dark, #15130F);
+  padding-block: clamp(48px, 5vw, 64px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Container reutilizando padrão global */
+.cmn-news__container {
+  width: 100%;
+  max-width: var(--cmn-container-width, 1200px);
+  margin: 0 auto;
+  padding-inline: var(--cmn-container-padding, clamp(20px, 3.5vw, 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   CABEÇALHO - Eyebrow + Título + Descrição + CTA
+   ============================================================ */
+
+.cmn-news__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cmn-news__header-content {
+  max-width: 520px;
+}
+
+/* Eyebrow - 〰 NA MÍDIA */
+.cmn-news__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+  margin-bottom: 12px;
+}
+
+.cmn-news__eyebrow-wave {
+  color: var(--cmn-orange, #E85D04);
+}
+
+/* Título */
+.cmn-news__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 10px;
+}
+
+/* Descrição */
+.cmn-news__desc {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--cmn-text-muted, #4A443A);
+  margin: 0;
+}
+
+/* CTA - VER TODAS → */
+.cmn-news__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 8px 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: color 0.2s ease, gap 0.2s ease;
+  flex-shrink: 0;
+}
+
+.cmn-news__cta:hover {
+  color: var(--cmn-terracotta, #C94C24);
+  gap: 10px;
+}
+
+.cmn-news__cta:focus-visible {
+  outline: 2px solid var(--cmn-orange, #E85D04);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.cmn-news__cta-icon {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.cmn-news__cta:hover .cmn-news__cta-icon {
+  transform: translateX(2px);
+}
+
+/* ============================================================
+   GRADE DE NOTÍCIAS - 3 colunas compactas
+   ============================================================ */
+
+.cmn-news__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ============================================================
+   CARD DE NOTÍCIA - Imagem com overlay + metadados
+   ============================================================ */
+
+.cmn-news__card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--cmn-offwhite, #F8F1E5);
+  transition: transform 0.25s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1)),
+    box-shadow 0.25s ease;
+  outline: none;
+}
+
+.cmn-news__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(21, 19, 15, 0.1);
+}
+
+.cmn-news__card:focus-visible {
+  outline: 2px solid var(--cmn-orange, #E85D04);
+  outline-offset: 3px;
+}
+
+/* Área da imagem */
+.cmn-news__card-media {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.cmn-news__card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.cmn-news__card:hover .cmn-news__card-img {
+  transform: scale(1.04);
+}
+
+/* Overlay escuro suave na base */
+.cmn-news__card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+      rgba(21, 19, 15, 0.55) 0%,
+      rgba(21, 19, 15, 0.12) 45%,
+      transparent 100%);
+  pointer-events: none;
+}
+
+/* Badge de categoria sobre a imagem */
+.cmn-news__card-category {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cmn-dark, #15130F);
+  background-color: var(--cmn-yellow-main, #F2B705);
+  padding: 4px 10px;
+  border-radius: 4px;
+  z-index: 1;
+}
+
+/* Conteúdo textual do card */
+.cmn-news__card-body {
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.cmn-news__card-title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--cmn-dark, #15130F);
+  margin: 0;
+  /* Limitar a 3 linhas */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Metadados: data + veículo */
+.cmn-news__card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cmn-news__card-date {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cmn-text-subtle, #756D60);
+  text-transform: uppercase;
+}
+
+.cmn-news__card-separator {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: var(--cmn-text-subtle, #756D60);
+  flex-shrink: 0;
+}
+
+.cmn-news__card-source {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--cmn-text-subtle, #756D60);
+}
+
+/* Link LEIA A MATÉRIA */
+.cmn-news__card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+  margin-top: auto;
+  padding-top: 4px;
+  transition: gap 0.2s ease;
+}
+
+.cmn-news__card:hover .cmn-news__card-link {
+  gap: 8px;
+}
+
+.cmn-news__card-link-icon {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.2s ease;
+}
+
+.cmn-news__card:hover .cmn-news__card-link-icon {
+  transform: translateX(2px);
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+
+.cmn-news__header,
+.cmn-news__grid {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.cmn-news--visible .cmn-news__header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cmn-news--visible .cmn-news__grid {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.15s;
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+
+@media (max-width: 1120px) {
+  .cmn-news__container {
+    padding: 0 24px;
+  }
+}
+
+@media (max-width: 980px) {
+  .cmn-news__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cmn-news__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cmn-news__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cmn-news__card-media {
+    height: 180px;
+  }
+
+  .cmn-news__container {
+    padding: 0 18px;
+  }
+}
+
+/* Redução de Movimento */
+@media (prefers-reduced-motion: reduce) {
+
+  .cmn-news__header,
+  .cmn-news__grid,
+  .cmn-news__card,
+  .cmn-news__card-img,
+  .cmn-news__card-link,
+  .cmn-news__card-link-icon,
+  .cmn-news__cta,
+  .cmn-news__cta-icon {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

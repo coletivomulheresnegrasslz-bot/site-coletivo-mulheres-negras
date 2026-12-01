@@ -1,0 +1,289 @@
+/* ============================================================
+   FOOTER - Coletivo Mulheres Negras da Periferia
+   Faixa Institucional Alinhada (4 Colunas Equilibradas)
+   [ MARCA & REDES ]  [ EXPLORE ]  [ INSTITUCIONAL ]  [ CONTATO ]
+   ============================================================ */
+
+.cmn-footer {
+  position: relative;
+  width: 100%;
+  background-color: #17130F;
+  color: var(--cmn-offwhite, #F8F1E5);
+  padding-top: 32px;
+  padding-bottom: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.cmn-footer__container {
+  width: 100%;
+  max-width: var(--cmn-container-width, 1200px);
+  margin: 0 auto;
+  padding-inline: var(--cmn-container-padding, clamp(16px, 3vw, 32px));
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   GRID PRINCIPAL (4 Colunas Alinhadas ao Topo)
+   ============================================================ */
+
+.cmn-footer__main {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.95fr) minmax(130px, 0.72fr) minmax(175px, 0.98fr) minmax(275px, 1.35fr);
+  gap: clamp(24px, 3.2vw, 48px);
+  align-items: start;
+  padding-bottom: 26px;
+}
+
+/* ============================================================
+   1. MARCA & REDES SOCIAIS
+   ============================================================ */
+
+.cmn-footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.cmn-footer__logo-link {
+  display: inline-block;
+  line-height: 0;
+}
+
+.cmn-footer__logo {
+  width: 148px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.cmn-footer__social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cmn-footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: rgba(248, 241, 229, 0.08);
+  border: 1px solid rgba(248, 241, 229, 0.2);
+  color: var(--cmn-offwhite, #F8F1E5);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.cmn-footer__social-link:hover {
+  background-color: rgba(242, 183, 5, 0.18);
+  color: var(--cmn-yellow-main, #F2B705);
+  border-color: rgba(242, 183, 5, 0.45);
+  transform: translateY(-1px);
+}
+
+.cmn-footer__social-link:focus-visible {
+  outline: 2px solid var(--cmn-yellow-main, #F2B705);
+  outline-offset: 2px;
+}
+
+.cmn-footer__social-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* ============================================================
+   2, 3 & 4. COLUNAS EXPLORE, INSTITUCIONAL E CONTATO
+   ============================================================ */
+
+.cmn-footer__column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cmn-footer__column-title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cmn-yellow-main, #F2B705);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.cmn-footer__links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cmn-footer__link {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: rgba(248, 241, 229, 0.74);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  line-height: 1.45;
+  display: inline-block;
+  width: fit-content;
+}
+
+.cmn-footer__link:hover {
+  color: var(--cmn-yellow-main, #F2B705);
+}
+
+.cmn-footer__link:focus-visible {
+  outline: 2px solid var(--cmn-yellow-main, #F2B705);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Lista de Contato & Endereço */
+.cmn-footer__contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cmn-footer__contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-style: normal;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+  color: rgba(248, 241, 229, 0.78);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cmn-footer__contact-link {
+  text-decoration: none;
+  width: fit-content;
+  transition: color 0.2s ease;
+}
+
+.cmn-footer__contact-link:hover {
+  color: var(--cmn-yellow-main, #F2B705);
+}
+
+.cmn-footer__contact-link:focus-visible {
+  outline: 2px solid var(--cmn-yellow-main, #F2B705);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.cmn-footer__contact-icon {
+  color: var(--cmn-yellow-main, #F2B705);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cmn-footer__contact-strong {
+  color: var(--cmn-offwhite, #F8F1E5);
+  font-weight: 600;
+}
+
+/* ============================================================
+   FAIXA INFERIOR: Copyright centralizado
+   ============================================================ */
+
+.cmn-footer__bottom {
+  border-top: 1px solid rgba(248, 241, 229, 0.08);
+  padding: 13px 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.cmn-footer__copyright {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+  color: rgba(248, 241, 229, 0.48);
+  margin: 0;
+}
+
+/* ============================================================
+   RESPONSIVIDADE (Tablet & Mobile)
+   ============================================================ */
+
+@media (max-width: 960px) {
+  .cmn-footer__main {
+    grid-template-columns: 0.8fr 1fr 1.35fr;
+    gap: 24px 28px;
+  }
+
+  .cmn-footer__brand {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(248, 241, 229, 0.08);
+  }
+}
+
+@media (max-width: 640px) {
+  .cmn-footer {
+    padding-top: 26px;
+  }
+
+  .cmn-footer__container {
+    padding-inline: 18px;
+  }
+
+  .cmn-footer__main {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 20px;
+    padding-bottom: 22px;
+  }
+
+  .cmn-footer__brand {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+  }
+
+  .cmn-footer__logo {
+    width: 132px;
+  }
+
+  .cmn-footer__column--contact {
+    grid-column: 1 / -1;
+    padding-top: 16px;
+    border-top: 1px solid rgba(248, 241, 229, 0.08);
+  }
+}
+
+/* Redução de Movimento */
+@media (prefers-reduced-motion: reduce) {
+  .cmn-footer__link,
+  .cmn-footer__social-link,
+  .cmn-footer__contact-link {
+    transition: none !important;
+  }
+}

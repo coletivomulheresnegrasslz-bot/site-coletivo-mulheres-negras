@@ -1,0 +1,910 @@
+/* ============================================================
+   SUBPÁGINA: LAB NEGRAS
+   Coletivo Mulheres Negras da Periferia - Casa das Pretas
+   Design Editorial, Narrativo, Fotográfico & Ancestral
+   ============================================================ */
+
+.cmn-page-lab-negras {
+  position: relative;
+  width: 100%;
+  background-color: var(--cmn-offwhite, #F8F1E5);
+  color: var(--cmn-dark, #15130F);
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   CONTAINER UNIFICADO E BADGES INSTITUCIONAIS
+   ============================================================ */
+
+.cmn-page-lab-negras .cmn-institutional-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 32px;
+  box-sizing: border-box;
+}
+
+.cmn-lab-badge {
+  display: inline-block;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+  margin-bottom: 12px;
+}
+
+/* ============================================================
+   1. HERO DO PROJETO (Layout 2 Colunas Equilibrado)
+   ============================================================ */
+
+.cmn-lab-hero {
+  position: relative;
+  width: 100%;
+  padding-top: calc(var(--header-height, 80px) + 36px);
+  padding-bottom: clamp(48px, 6vw, 68px);
+  background-color: var(--cmn-offwhite, #F8F1E5);
+  border-bottom: 1px solid rgba(232, 93, 4, 0.12);
+  overflow: hidden;
+}
+
+.cmn-lab-hero__glow {
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: clamp(340px, 40vw, 550px);
+  height: clamp(340px, 40vw, 550px);
+  background: radial-gradient(circle, rgba(242, 183, 5, 0.2) 0%, rgba(232, 93, 4, 0.07) 50%, transparent 75%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cmn-lab-hero__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 84px);
+  align-items: center;
+}
+
+.cmn-lab-hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 560px;
+  width: 100%;
+}
+
+.cmn-lab-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+  margin-bottom: 14px;
+}
+
+.cmn-lab-hero__wave {
+  display: block;
+  flex-shrink: 0;
+}
+
+.cmn-lab-hero__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 14px 0;
+  text-align: left;
+}
+
+.cmn-lab-hero__lead {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(1.15rem, 1.4vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--cmn-orange, #E85D04);
+  margin: 0 0 14px 0;
+  text-align: left;
+}
+
+.cmn-lab-hero__desc {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: clamp(1.02rem, 1.2vw, 1.12rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: #3A342C;
+  margin: 0 0 20px 0;
+  max-width: 560px;
+  text-align: left;
+}
+
+.cmn-lab-hero__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #61574A;
+  margin-bottom: 24px;
+}
+
+.cmn-lab-hero__meta-pill {
+  color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-lab-hero__meta-dot {
+  color: var(--cmn-yellow-main, #F2B705);
+  font-size: 0.9rem;
+}
+
+.cmn-lab-hero__anchor {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cmn-dark, #15130F);
+  padding: 10px 18px;
+  background-color: rgba(232, 93, 4, 0.08);
+  border: 1px solid rgba(232, 93, 4, 0.25);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.cmn-lab-hero__anchor:hover {
+  background-color: var(--cmn-orange, #E85D04);
+  color: #FFFFFF;
+  border-color: var(--cmn-orange, #E85D04);
+  transform: translateY(-2px);
+}
+
+.cmn-lab-hero__anchor-icon {
+  transition: transform 0.25s ease;
+}
+
+.cmn-lab-hero__anchor:hover .cmn-lab-hero__anchor-icon {
+  transform: translateY(2px);
+}
+
+.cmn-lab-hero__media {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.cmn-lab-hero__image-frame {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(21, 19, 15, 0.12);
+  border: 1px solid rgba(232, 93, 4, 0.18);
+}
+
+.cmn-lab-hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.cmn-lab-hero__image-frame:hover .cmn-lab-hero__image {
+  transform: scale(1.02);
+}
+
+/* ============================================================
+   2. SOBRE O LAB NEGRAS (2 Colunas Editoriais)
+   ============================================================ */
+
+.cmn-lab-sobre {
+  position: relative;
+  width: 100%;
+  padding-block: clamp(64px, 7vw, 96px);
+  background-color: var(--cmn-offwhite-alt, #FFF8E7);
+  border-bottom: 1px solid rgba(232, 93, 4, 0.1);
+}
+
+.cmn-lab-sobre__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 84px);
+  align-items: start;
+}
+
+.cmn-lab-sobre__left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cmn-lab-sobre__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 20px 0;
+  text-align: left;
+}
+
+.cmn-lab-sobre__accent-line {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cmn-orange, #E85D04) 0%, var(--cmn-yellow-main, #F2B705) 100%);
+  border-radius: 2px;
+}
+
+.cmn-lab-sobre__right {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cmn-lab-sobre__paragraph {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: #353028;
+  margin: 0;
+  text-align: left;
+}
+
+.cmn-lab-sobre__paragraph--highlight {
+  padding-left: 20px;
+  border-left: 3px solid var(--cmn-orange, #E85D04);
+  font-weight: 500;
+  color: var(--cmn-dark, #15130F);
+  background: linear-gradient(90deg, rgba(232, 93, 4, 0.04) 0%, transparent 100%);
+  padding-block: 10px;
+}
+
+/* ============================================================
+   3. IDENTIDADE / LOGO DO PROJETO
+   ============================================================ */
+
+.cmn-lab-identidade {
+  position: relative;
+  width: 100%;
+  padding-block: clamp(64px, 7vw, 96px);
+  background-color: var(--cmn-offwhite, #F8F1E5);
+  border-bottom: 1px solid rgba(232, 93, 4, 0.1);
+}
+
+.cmn-lab-identidade__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 84px);
+  align-items: center;
+}
+
+.cmn-lab-identidade__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 540px;
+}
+
+.cmn-lab-identidade__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 16px 0;
+  text-align: left;
+}
+
+.cmn-lab-identidade__text {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: clamp(1rem, 1.15vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: #353028;
+  margin: 0 0 20px 0;
+  text-align: left;
+}
+
+.cmn-lab-identidade__quote-card {
+  padding: 16px 20px;
+  background-color: rgba(242, 183, 5, 0.08);
+  border-left: 3px solid var(--cmn-yellow-main, #F2B705);
+  border-radius: 0 8px 8px 0;
+}
+
+.cmn-lab-identidade__quote-text {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.5;
+  color: #4A4033;
+  margin: 0;
+}
+
+.cmn-lab-identidade__media {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cmn-lab-identidade__logo-frame {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(248, 241, 229, 0.4) 70%);
+  border-radius: 20px;
+  border: 1px solid rgba(232, 93, 4, 0.12);
+  box-shadow: 0 10px 30px rgba(21, 19, 15, 0.04);
+}
+
+.cmn-lab-identidade__logo {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.cmn-lab-identidade__logo-frame:hover .cmn-lab-identidade__logo {
+  transform: scale(1.03);
+}
+
+/* ============================================================
+   4. FORMAÇÃO EM MOVIMENTO / COMO ACONTECE (2 Colunas)
+   ============================================================ */
+
+.cmn-lab-formacao {
+  position: relative;
+  width: 100%;
+  padding-block: clamp(64px, 7vw, 96px);
+  background-color: var(--cmn-offwhite-alt, #FFF8E7);
+  border-bottom: 1px solid rgba(232, 93, 4, 0.1);
+}
+
+.cmn-lab-formacao__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 84px);
+  align-items: center;
+}
+
+.cmn-lab-formacao__media-col {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.cmn-lab-formacao__image-frame {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(21, 19, 15, 0.1);
+  border: 1px solid rgba(232, 93, 4, 0.18);
+}
+
+.cmn-lab-formacao__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.cmn-lab-formacao__image-frame:hover .cmn-lab-formacao__image {
+  transform: scale(1.02);
+}
+
+.cmn-lab-formacao__content-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cmn-lab-formacao__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 20px 0;
+  text-align: left;
+}
+
+.cmn-lab-formacao__text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cmn-lab-formacao__text-block p {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: clamp(1rem, 1.15vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: #353028;
+  margin: 0;
+  text-align: left;
+}
+
+/* ============================================================
+   5. FAIXA DE EIXOS TEMÁTICOS
+   ============================================================ */
+
+.cmn-lab-faixa {
+  width: 100%;
+  background: linear-gradient(135deg, rgba(232, 93, 4, 0.08) 0%, rgba(242, 183, 5, 0.12) 100%);
+  border-block: 1px solid rgba(232, 93, 4, 0.2);
+  padding-block: 22px;
+  overflow: hidden;
+}
+
+.cmn-lab-faixa__track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+  width: 100%;
+}
+
+.cmn-lab-faixa__word {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-lab-faixa__dot {
+  color: var(--cmn-yellow-main, #F2B705);
+  font-size: 0.85rem;
+}
+
+/* ============================================================
+   6. GALERIA UNIFORME (2 × 2, Proporção 4/3 e Legendas Abaixo)
+   ============================================================ */
+
+.cmn-lab-galeria {
+  position: relative;
+  width: 100%;
+  padding-block: clamp(64px, 7vw, 96px);
+  background-color: var(--cmn-offwhite, #F8F1E5);
+  border-bottom: 1px solid rgba(232, 93, 4, 0.1);
+}
+
+.cmn-lab-galeria__wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.cmn-lab-galeria__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 680px;
+}
+
+.cmn-lab-galeria__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 12px 0;
+  text-align: left;
+}
+
+.cmn-lab-galeria__subtitle {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: #61574A;
+  margin: 0;
+  text-align: left;
+}
+
+.cmn-lab-galeria__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(24px, 3.5vw, 36px);
+  width: 100%;
+}
+
+.cmn-lab-galeria__item {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  border-radius: 12px;
+  background: transparent;
+  transition: transform 0.3s ease;
+  outline: none;
+}
+
+.cmn-lab-galeria__item:focus-visible {
+  box-shadow: 0 0 0 3px var(--cmn-orange, #E85D04);
+}
+
+.cmn-lab-galeria__img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(232, 93, 4, 0.16);
+  box-shadow: 0 8px 24px rgba(21, 19, 15, 0.08);
+}
+
+.cmn-lab-galeria__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.cmn-lab-galeria__item:hover .cmn-lab-galeria__img {
+  transform: scale(1.03);
+}
+
+.cmn-lab-galeria__caption-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 4px 4px 4px;
+}
+
+.cmn-lab-galeria__tag {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+  margin-bottom: 4px;
+}
+
+.cmn-lab-galeria__caption-text {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #4A4237;
+  margin: 0;
+  text-align: left;
+}
+
+/* ============================================================
+   LIGHTBOX MODAL
+   ============================================================ */
+
+.cmn-lab-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(21, 19, 15, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: cmnLabFadeIn 0.25s ease;
+}
+
+@keyframes cmnLabFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.cmn-lab-lightbox__content {
+  position: relative;
+  max-width: 960px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #1F1B15;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(242, 183, 5, 0.25);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.cmn-lab-lightbox__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.6);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cmn-lab-lightbox__close:hover {
+  background-color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-lab-lightbox__image {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+}
+
+.cmn-lab-lightbox__info {
+  width: 100%;
+  padding: 16px 24px;
+  background-color: #1F1B15;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+.cmn-lab-lightbox__tag {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cmn-yellow-main, #F2B705);
+  margin-bottom: 4px;
+}
+
+.cmn-lab-lightbox__caption {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #E6E0D4;
+  margin: 0;
+  text-align: left;
+}
+
+/* ============================================================
+   7. ENCERRAMENTO / CTA OUTROS PROJETOS
+   ============================================================ */
+
+.cmn-lab-cta {
+  position: relative;
+  width: 100%;
+  padding-block: clamp(72px, 8vw, 110px);
+  background-color: var(--cmn-offwhite-alt, #FFF8E7);
+  border-bottom: 1px solid rgba(232, 93, 4, 0.12);
+  text-align: center;
+}
+
+.cmn-lab-cta__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.cmn-lab-cta__quote {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 16px 0;
+}
+
+.cmn-lab-cta__highlight {
+  color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-lab-cta__text {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: clamp(1.04rem, 1.2vw, 1.15rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: #4A4033;
+  margin: 0 0 32px 0;
+  max-width: 600px;
+}
+
+.cmn-lab-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #A9440F;
+  background-color: rgba(232, 93, 4, 0.12);
+  border: 1px solid rgba(232, 93, 4, 0.28);
+  padding: 13px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  box-shadow: none;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1)),
+    box-shadow 0.22s ease;
+}
+
+.cmn-lab-cta__btn:hover {
+  background-color: rgba(232, 93, 4, 0.2);
+  border-color: rgba(232, 93, 4, 0.48);
+  color: #94390A;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px rgba(232, 93, 4, 0.1);
+}
+
+.cmn-lab-cta__btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.cmn-lab-cta__btn:focus-visible {
+  outline: 2px solid rgba(232, 93, 4, 0.55);
+  outline-offset: 3px;
+}
+
+.cmn-lab-cta__arrow {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: currentColor;
+  opacity: 0.85;
+  transition: transform 0.22s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1)), opacity 0.22s ease;
+}
+
+.cmn-lab-cta__btn:hover .cmn-lab-cta__arrow {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* ============================================================
+   RESPONSIVIDADE (TABLET & MOBILE)
+   ============================================================ */
+
+@media (max-width: 1024px) {
+
+  .cmn-lab-hero__grid,
+  .cmn-lab-sobre__grid,
+  .cmn-lab-identidade__grid,
+  .cmn-lab-formacao__grid {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cmn-page-lab-negras .cmn-institutional-container {
+    padding-inline: 20px;
+  }
+
+  .cmn-lab-hero {
+    padding-top: calc(var(--header-height, 70px) + 24px);
+    padding-bottom: 40px;
+  }
+
+  .cmn-lab-hero__grid,
+  .cmn-lab-sobre__grid,
+  .cmn-lab-identidade__grid,
+  .cmn-lab-formacao__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* Em mobile, texto primeiro, imagem depois */
+  .cmn-lab-formacao__media-col {
+    order: 2;
+  }
+
+  .cmn-lab-formacao__content-col {
+    order: 1;
+  }
+
+  .cmn-lab-galeria__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .cmn-lab-faixa__track {
+    gap: 12px 20px;
+  }
+
+  .cmn-lab-faixa__word {
+    font-size: 0.82rem;
+  }
+
+  .cmn-lab-identidade__logo-frame {
+    max-width: 240px;
+    padding: 16px;
+  }
+
+  .cmn-lab-identidade__logo {
+    max-width: 200px;
+  }
+
+  .cmn-lab-cta__btn {
+    padding: 13px 22px;
+    font-size: 0.76rem;
+    max-width: 100%;
+  }
+}
+
+/* Justificação editorial dos textos da subpágina */
+.cmn-lab-hero__lead,
+.cmn-lab-hero__desc,
+.cmn-lab-sobre__paragraph,
+.cmn-lab-identidade__text,
+.cmn-lab-identidade__quote-text,
+.cmn-lab-formacao__text-block p,
+.cmn-lab-galeria__subtitle,
+.cmn-lab-galeria__caption-text,
+.cmn-lab-lightbox__caption {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+.cmn-lab-cta__text {
+  text-align: justify;
+  text-align-last: center;
+  text-justify: inter-word;
+  hyphens: auto;
+}

@@ -1,0 +1,303 @@
+/* ============================================================
+   NOSSO PROPÓSITO - Coletivo Mulheres Negras da Periferia
+   Alinhamento Perfeito: Título Justificado & Imagem Alinhada ao Texto
+   ============================================================ */
+
+.cmn-proposito {
+  position: relative;
+  width: 100%;
+  background-color: #F5F2ED;
+  color: var(--cmn-dark, #15130F);
+  padding-block: clamp(56px, 5.5vw, 76px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.cmn-proposito__container {
+  width: 100%;
+  max-width: var(--cmn-container-width, 1200px);
+  margin: 0 auto;
+  padding-inline: var(--cmn-container-padding, clamp(20px, 3.5vw, 32px));
+  display: grid;
+  grid-template-columns: 43fr 57fr;
+  gap: clamp(32px, 4vw, 48px);
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   COLUNA ESQUERDA: TEXTOS & TIPOGRAFIA EQUILIBRADA
+   ============================================================ */
+
+.cmn-proposito__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 560px;
+}
+
+/* Tag / Badge de Identificação no Topo */
+.cmn-proposito__badge-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cmn-proposito__badge {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-proposito__badge-wave {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Título Editorial Fluido & Proporcional */
+.cmn-proposito__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(2rem, 2.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  text-align: left;
+  margin: 0;
+  max-width: 540px;
+}
+
+.cmn-proposito__title-highlight {
+  color: var(--cmn-yellow-main, #F2B705);
+  font-weight: 700;
+  display: inline;
+}
+
+/* Parágrafos Textuais Alinhados à Altura da Imagem */
+.cmn-proposito__body {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 540px;
+}
+
+.cmn-proposito__paragraph {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #3A342C;
+  margin: 0;
+}
+
+/* CTA Editorial: Conheça Nosso Propósito */
+.cmn-proposito__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  width: fit-content;
+  max-width: 100%;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+  text-decoration: none;
+  background: transparent;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  transition: gap 0.2s ease, color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.cmn-proposito__cta:hover {
+  gap: 12px;
+  color: var(--cmn-terracotta, #C94C24);
+}
+
+.cmn-proposito__cta-arrow {
+  display: inline-block;
+  font-family: inherit;
+  transition: transform 0.2s ease;
+}
+
+.cmn-proposito__cta:hover .cmn-proposito__cta-arrow {
+  transform: translateX(3px);
+}
+
+/* ============================================================
+   COLUNA DIREITA: IMAGEM AMPLA COM 100% DAS INTEGRANTES VISÍVEIS
+   ============================================================ */
+
+.cmn-proposito__media-col {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cmn-proposito__image-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1672 / 941;
+  height: auto;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(21, 19, 15, 0.09);
+  background-color: var(--cmn-offwhite, #F8F1E5);
+}
+
+.cmn-proposito__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ============================================================
+   RESPONSIVIDADE (Tablet & Mobile)
+   ============================================================ */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cmn-proposito {
+    padding-top: 52px;
+    padding-bottom: 56px;
+  }
+
+  .cmn-proposito__container {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding-left: 24px;
+    padding-right: 24px;
+    align-items: center;
+  }
+
+  .cmn-proposito__title {
+    font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+  }
+
+  .cmn-proposito__image-frame {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    min-height: auto;
+  }
+
+  .cmn-proposito__cta {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .cmn-proposito {
+    padding-top: 44px;
+    padding-bottom: 48px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .cmn-proposito__container {
+    width: 100%;
+    max-width: 100%;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-left: 18px;
+    padding-right: 18px;
+    align-items: start;
+    box-sizing: border-box;
+  }
+
+  .cmn-proposito__content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    gap: 14px;
+    box-sizing: border-box;
+  }
+
+  .cmn-proposito__title {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(2rem, 8vw, 2.8rem);
+    line-height: 1.05;
+    text-align: left;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .cmn-proposito__body {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 8px;
+    gap: 12px;
+    box-sizing: border-box;
+  }
+
+  .cmn-proposito__paragraph {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(0.95rem, 3.8vw, 1rem);
+    line-height: 1.6;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .cmn-proposito__cta {
+    margin-top: 14px;
+    font-size: 0.84rem;
+    align-self: flex-start;
+  }
+
+  .cmn-proposito__media-col {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .cmn-proposito__image-frame {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    min-height: auto;
+    border-radius: 14px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .cmn-proposito__image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+}
+
+/* ============================================================
+   ACESSIBILIDADE: REDUÇÃO DE MOVIMENTO
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cmn-proposito__cta,
+  .cmn-proposito__cta-arrow {
+    transition: none !important;
+    transform: none !important;
+  }
+}

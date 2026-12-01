@@ -1,0 +1,984 @@
+/* ============================================================
+   SUBPÁGINA: TAMBOR DE CRIOULA MIRIM FILHAS DE SÃO BENEDITO
+   Coletivo Mulheres Negras da Periferia - Casa das Pretas
+   Design Editorial, Narrativo, Fotográfico & Ancestral
+   ============================================================ */
+
+.cmn-page-tambor-mirim {
+  position: relative;
+  width: 100%;
+  background-color: var(--cmn-offwhite, #F8F1E5);
+  color: var(--cmn-dark, #15130F);
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   CONTAINER UNIFICADO E BADGES INSTITUCIONAIS
+   ============================================================ */
+
+.cmn-page-tambor-mirim .cmn-institutional-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 32px;
+  box-sizing: border-box;
+}
+
+.cmn-tambor-mirim-badge {
+  display: inline-block;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+  margin-bottom: 12px;
+}
+
+/* ============================================================
+   1. HERO DO PROJETO (Layout 2 Colunas Equilibrado)
+   ============================================================ */
+
+.cmn-tambor-mirim-hero {
+  position: relative;
+  width: 100%;
+  padding-top: calc(var(--header-height, 80px) + 36px);
+  padding-bottom: clamp(48px, 6vw, 68px);
+  background-color: var(--cmn-offwhite, #F8F1E5);
+  border-bottom: 1px solid rgba(232, 93, 4, 0.12);
+  overflow: hidden;
+}
+
+.cmn-tambor-mirim-hero__glow {
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: clamp(340px, 40vw, 550px);
+  height: clamp(340px, 40vw, 550px);
+  background: radial-gradient(circle, rgba(242, 183, 5, 0.2) 0%, rgba(232, 93, 4, 0.07) 50%, transparent 75%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cmn-tambor-mirim-hero__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 84px);
+  align-items: center;
+}
+
+.cmn-tambor-mirim-hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 560px;
+  width: 100%;
+}
+
+.cmn-tambor-mirim-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+  margin-bottom: 14px;
+}
+
+.cmn-tambor-mirim-hero__wave {
+  display: block;
+  flex-shrink: 0;
+}
+
+.cmn-tambor-mirim-hero__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 16px 0;
+  text-align: left;
+}
+
+.cmn-tambor-mirim-hero__title-highlight {
+  color: var(--cmn-orange, #E85D04);
+  font-weight: 800;
+  display: block;
+}
+
+.cmn-tambor-mirim-hero__lead {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: clamp(1.02rem, 1.2vw, 1.15rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: #3A342C;
+  margin: 0 0 18px 0;
+  max-width: 580px;
+  text-align: left;
+}
+
+.cmn-tambor-mirim-hero__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #61574A;
+  margin-bottom: 24px;
+}
+
+.cmn-tambor-mirim-hero__meta-pill {
+  color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-tambor-mirim-hero__meta-dot {
+  color: var(--cmn-yellow-main, #F2B705);
+  font-size: 0.9rem;
+}
+
+.cmn-tambor-mirim-hero__anchor {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cmn-dark, #15130F);
+  padding: 10px 18px;
+  background-color: rgba(242, 183, 5, 0.22);
+  border: 1px solid rgba(242, 183, 5, 0.45);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.cmn-tambor-mirim-hero__anchor:hover {
+  background-color: var(--cmn-yellow-main, #F2B705);
+  color: var(--cmn-dark, #15130F);
+  transform: translateY(2px);
+}
+
+.cmn-tambor-mirim-hero__anchor-icon {
+  transition: transform 0.25s ease;
+}
+
+.cmn-tambor-mirim-hero__anchor:hover .cmn-tambor-mirim-hero__anchor-icon {
+  transform: translateY(3px);
+}
+
+/* Coluna Direita do Hero: Imagem Equilibrada */
+.cmn-tambor-mirim-hero__media {
+  position: relative;
+  width: 100%;
+}
+
+.cmn-tambor-mirim-hero__image-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 34vw, 460px);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(21, 19, 15, 0.12);
+  background-color: #E8E0D2;
+}
+
+.cmn-tambor-mirim-hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+}
+
+/* ============================================================
+   2. HISTÓRIA DO TAMBOR MIRIM (Logo após o Hero)
+   ============================================================ */
+
+.cmn-tambor-mirim-historia {
+  width: 100%;
+  padding-block: clamp(64px, 7vw, 96px);
+  background-color: var(--cmn-offwhite, #F8F1E5);
+}
+
+.cmn-tambor-mirim-historia__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 84px);
+  align-items: start;
+}
+
+.cmn-tambor-mirim-historia__left {
+  display: flex;
+  flex-direction: column;
+  max-width: 560px;
+  width: 100%;
+}
+
+.cmn-tambor-mirim-historia__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(2rem, 3vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 18px 0;
+  text-align: left;
+}
+
+.cmn-tambor-mirim-historia__accent-line {
+  width: 64px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--cmn-orange, #E85D04) 0%, var(--cmn-yellow-main, #F2B705) 100%);
+  border-radius: 999px;
+}
+
+.cmn-tambor-mirim-historia__right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 560px;
+  width: 100%;
+}
+
+.cmn-tambor-mirim-historia__paragraph {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 1.04rem;
+  font-weight: 400;
+  line-height: 1.62;
+  color: #3C362D;
+  margin: 0;
+  text-align: left;
+}
+
+.cmn-tambor-mirim-historia__paragraph--highlight {
+  font-weight: 600;
+  color: #1F1B16;
+  border-left: 3px solid var(--cmn-orange, #E85D04);
+  padding-left: 16px;
+  margin-top: 4px;
+}
+
+/* ============================================================
+   3. QUEM APRENDE, QUEM ENSINA / ENCONTRO DE GERAÇÕES
+   ============================================================ */
+
+.cmn-tambor-mirim-encontro {
+  width: 100%;
+  padding-block: clamp(64px, 7vw, 96px);
+  background-color: var(--cmn-offwhite-alt, #FFF8E7);
+  border-top: 1px solid rgba(232, 93, 4, 0.1);
+  border-bottom: 1px solid rgba(232, 93, 4, 0.1);
+}
+
+.cmn-tambor-mirim-encontro__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 84px);
+  align-items: center;
+}
+
+.cmn-tambor-mirim-encontro__media-col {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.cmn-tambor-mirim-encontro__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(21, 19, 15, 0.1);
+  background-color: #E8E0D2;
+}
+
+.cmn-tambor-mirim-encontro__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  display: block;
+}
+
+.cmn-tambor-mirim-encontro__content-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 560px;
+  width: 100%;
+}
+
+.cmn-tambor-mirim-encontro__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(2rem, 3vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 8px 0;
+  text-align: left;
+}
+
+.cmn-tambor-mirim-encontro__role {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--cmn-orange, #E85D04);
+  letter-spacing: 0.04em;
+  margin: 0 0 18px 0;
+  text-align: left;
+}
+
+.cmn-tambor-mirim-encontro__text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.cmn-tambor-mirim-encontro__text p {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #3C362D;
+  margin: 0;
+  text-align: left;
+}
+
+/* ============================================================
+   4. FORMAÇÃO / COMO ACONTECE (Alinhamento Editorial Preciso)
+   ============================================================ */
+
+.cmn-tambor-mirim-formacao {
+  width: 100%;
+  padding-block: clamp(64px, 7vw, 96px);
+  background-color: var(--cmn-offwhite, #F8F1E5);
+}
+
+.cmn-tambor-mirim-formacao__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 84px);
+  align-items: center;
+}
+
+.cmn-tambor-mirim-formacao__media-col {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.cmn-tambor-mirim-formacao__image-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(21, 19, 15, 0.1);
+  background-color: #E8E0D2;
+}
+
+.cmn-tambor-mirim-formacao__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 75%;
+  display: block;
+}
+
+.cmn-tambor-mirim-formacao__content-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 560px;
+  width: 100%;
+}
+
+.cmn-tambor-mirim-formacao__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(2rem, 3vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 18px 0;
+  text-align: left;
+}
+
+.cmn-tambor-mirim-formacao__text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.cmn-tambor-mirim-formacao__text-block p {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #3C362D;
+  margin: 0;
+  text-align: left;
+}
+
+/* Faixa Informativa Compacta: 100% da largura do wrapper textual */
+.cmn-tambor-mirim-formacao__info-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  width: 100%;
+  min-height: 58px;
+  background-color: rgba(232, 93, 4, 0.05);
+  border: 1px solid rgba(232, 93, 4, 0.18);
+  border-radius: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.cmn-tambor-mirim-formacao__info-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px 10px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.cmn-tambor-mirim-formacao__info-col:not(:first-child) {
+  border-left: 1px solid rgba(232, 93, 4, 0.2);
+}
+
+.cmn-tambor-mirim-formacao__info-col span {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--cmn-orange, #E85D04);
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+/* ============================================================
+   FAIXA CULTURAL DISCRETA
+   ============================================================ */
+
+.cmn-tambor-mirim-faixa {
+  width: 100%;
+  padding-block: clamp(24px, 3vw, 36px);
+  background-color: #F1E7D4;
+  border-top: 1px solid rgba(232, 93, 4, 0.12);
+  border-bottom: 1px solid rgba(232, 93, 4, 0.12);
+}
+
+.cmn-tambor-mirim-faixa__track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(14px, 3vw, 36px);
+  text-align: center;
+}
+
+.cmn-tambor-mirim-faixa__word {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(1rem, 1.6vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--cmn-dark, #15130F);
+  text-transform: uppercase;
+}
+
+.cmn-tambor-mirim-faixa__dot {
+  font-size: clamp(0.85rem, 1.1vw, 1.1rem);
+  color: var(--cmn-orange, #E85D04);
+  opacity: 0.85;
+}
+
+/* ============================================================
+   5. GALERIA UNIFORME (Composição 2 × 2 Sem Linhas Vazias)
+   ============================================================ */
+
+.cmn-tambor-mirim-galeria {
+  width: 100%;
+  padding-block: clamp(64px, 7vw, 96px);
+  background-color: var(--cmn-offwhite, #F8F1E5);
+}
+
+.cmn-tambor-mirim-galeria__wrapper {
+  max-width: 1080px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.cmn-tambor-mirim-galeria__header {
+  margin-bottom: clamp(28px, 3.5vw, 40px);
+  max-width: 780px;
+  text-align: left;
+}
+
+.cmn-tambor-mirim-galeria__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(1.9rem, 2.8vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 10px 0;
+  text-align: left;
+}
+
+.cmn-tambor-mirim-galeria__subtitle {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #4A443A;
+  margin: 0;
+  text-align: left;
+}
+
+/* Grade 2x2 Perfeita para 4 Fotos */
+.cmn-tambor-mirim-galeria__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(24px, 3vw, 32px);
+  width: 100%;
+}
+
+.cmn-tambor-mirim-galeria__item {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  outline: none;
+}
+
+.cmn-tambor-mirim-galeria__img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #E8E0D2;
+  box-shadow: 0 6px 20px rgba(21, 19, 15, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cmn-tambor-mirim-galeria__item:hover .cmn-tambor-mirim-galeria__img-wrap {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(21, 19, 15, 0.14);
+}
+
+.cmn-tambor-mirim-galeria__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.cmn-tambor-mirim-galeria__item:hover .cmn-tambor-mirim-galeria__img {
+  transform: scale(1.04);
+}
+
+/* Legenda Limpa Externa (Abaixo da Imagem) */
+.cmn-tambor-mirim-galeria__caption-box {
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+
+.cmn-tambor-mirim-galeria__tag {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--cmn-orange, #E85D04);
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.cmn-tambor-mirim-galeria__caption-text {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #4A443A;
+  margin: 0;
+  text-align: left;
+}
+
+/* ============================================================
+   LIGHTBOX MODAL
+   ============================================================ */
+
+.cmn-tambor-mirim-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(15, 13, 10, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: cmnFadeInMirim 0.25s ease;
+}
+
+.cmn-tambor-mirim-lightbox__content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cmn-tambor-mirim-lightbox__close {
+  position: absolute;
+  top: -48px;
+  right: 0;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #FFFFFF;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cmn-tambor-mirim-lightbox__close:hover {
+  background-color: var(--cmn-orange, #E85D04);
+  transform: scale(1.08);
+}
+
+.cmn-tambor-mirim-lightbox__image {
+  max-width: 86vw;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.cmn-tambor-mirim-lightbox__info {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.cmn-tambor-mirim-lightbox__tag {
+  display: inline-block;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--cmn-yellow-main, #F2B705);
+  margin-bottom: 4px;
+}
+
+.cmn-tambor-mirim-lightbox__caption {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 0.98rem;
+  color: #FAF6EF;
+  margin: 0;
+}
+
+@keyframes cmnFadeInMirim {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   6. VÍDEO VERTICAL PROPORCIONAL
+   ============================================================ */
+
+.cmn-tambor-mirim-video {
+  width: 100%;
+  padding-block: clamp(64px, 7vw, 96px);
+  background-color: var(--cmn-offwhite-alt, #FFF8E7);
+  border-top: 1px solid rgba(232, 93, 4, 0.1);
+  border-bottom: 1px solid rgba(232, 93, 4, 0.1);
+}
+
+.cmn-tambor-mirim-video__header {
+  margin-bottom: clamp(28px, 4vw, 44px);
+  max-width: 780px;
+  text-align: left;
+}
+
+.cmn-tambor-mirim-video__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(1.9rem, 2.8vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0;
+  text-align: left;
+}
+
+.cmn-tambor-mirim-video__frame {
+  position: relative;
+  width: min(100%, 430px);
+  margin-inline: auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: transparent;
+  box-shadow: 0 18px 44px rgba(21, 19, 15, 0.12);
+}
+
+.cmn-tambor-mirim-video__player {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 720px;
+  object-fit: contain;
+  background-color: transparent;
+  border-radius: 20px;
+}
+
+/* ============================================================
+   7. ENCERRAMENTO / CTA OUTROS PROJETOS
+   ============================================================ */
+
+.cmn-tambor-mirim-cta {
+  width: 100%;
+  padding-block: clamp(68px, 8vw, 100px);
+  background: linear-gradient(180deg, #F8F1E5 0%, #F1E5D0 100%);
+  border-top: 1px solid rgba(232, 93, 4, 0.12);
+  text-align: center;
+}
+
+.cmn-tambor-mirim-cta__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.cmn-tambor-mirim-cta__quote {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 32px 0;
+}
+
+.cmn-tambor-mirim-cta__highlight {
+  color: var(--cmn-orange, #E85D04);
+  font-weight: 800;
+}
+
+.cmn-tambor-mirim-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #A9440F;
+  background-color: rgba(232, 93, 4, 0.12);
+  border: 1px solid rgba(232, 93, 4, 0.28);
+  padding: 13px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  box-shadow: none;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1)),
+    box-shadow 0.22s ease;
+}
+
+.cmn-tambor-mirim-cta__btn:hover {
+  background-color: rgba(232, 93, 4, 0.2);
+  border-color: rgba(232, 93, 4, 0.48);
+  color: #94390A;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px rgba(232, 93, 4, 0.1);
+}
+
+.cmn-tambor-mirim-cta__btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.cmn-tambor-mirim-cta__btn:focus-visible {
+  outline: 2px solid rgba(232, 93, 4, 0.55);
+  outline-offset: 3px;
+}
+
+.cmn-tambor-mirim-cta__arrow {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: currentColor;
+  opacity: 0.85;
+  transition: transform 0.22s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1)), opacity 0.22s ease;
+}
+
+.cmn-tambor-mirim-cta__btn:hover .cmn-tambor-mirim-cta__arrow {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* ============================================================
+   RESPONSIVIDADE (Tablet & Mobile)
+   ============================================================ */
+
+@media (max-width: 1024px) {
+  .cmn-tambor-mirim-hero__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .cmn-tambor-mirim-hero__image-frame {
+    height: 360px;
+  }
+
+  .cmn-tambor-mirim-historia__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .cmn-tambor-mirim-encontro__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .cmn-tambor-mirim-formacao__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .cmn-tambor-mirim-galeria__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .cmn-tambor-mirim-video__frame {
+    width: min(100%, 380px);
+  }
+}
+
+@media (max-width: 768px) {
+  .cmn-page-tambor-mirim .cmn-institutional-container {
+    padding-inline: 20px;
+  }
+
+  .cmn-tambor-mirim-hero {
+    padding-top: calc(var(--header-height, 80px) + 20px);
+    padding-bottom: 40px;
+  }
+
+  .cmn-tambor-mirim-hero__title {
+    font-size: clamp(1.95rem, 6vw, 2.4rem);
+  }
+
+  .cmn-tambor-mirim-hero__lead {
+    font-size: 1rem;
+  }
+
+  .cmn-tambor-mirim-hero__image-frame {
+    height: 280px;
+  }
+
+  .cmn-tambor-mirim-encontro__grid,
+  .cmn-tambor-mirim-formacao__grid {
+    gap: 28px;
+  }
+
+  .cmn-tambor-mirim-formacao__info-strip {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .cmn-tambor-mirim-formacao__info-col {
+    padding: 12px 14px;
+  }
+
+  .cmn-tambor-mirim-formacao__info-col:not(:first-child) {
+    border-left: none;
+    border-top: 1px solid rgba(232, 93, 4, 0.16);
+  }
+
+  .cmn-tambor-mirim-formacao__info-col span {
+    font-size: 12px;
+  }
+
+  .cmn-tambor-mirim-galeria__grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .cmn-tambor-mirim-video__frame {
+    width: min(100%, 360px);
+  }
+
+  .cmn-tambor-mirim-faixa__track {
+    gap: 12px;
+  }
+
+  .cmn-tambor-mirim-faixa__word {
+    font-size: 0.95rem;
+  }
+
+  .cmn-tambor-mirim-cta__btn {
+    padding: 13px 22px;
+    font-size: 0.76rem;
+    max-width: 100%;
+  }
+}
+
+/* Justificação editorial dos textos da subpágina */
+.cmn-tambor-mirim-hero__lead,
+.cmn-tambor-mirim-historia__paragraph,
+.cmn-tambor-mirim-encontro__text p,
+.cmn-tambor-mirim-formacao__text-block p,
+.cmn-tambor-mirim-galeria__subtitle,
+.cmn-tambor-mirim-galeria__caption-text,
+.cmn-tambor-mirim-lightbox__caption {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}

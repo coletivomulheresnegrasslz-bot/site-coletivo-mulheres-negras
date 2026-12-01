@@ -1,0 +1,345 @@
+/* ============================================================
+   MAPA CARTOGRÁFICO EDITORIAL DO TERRITÓRIO
+   Coletivo Mulheres Negras da Periferia - Casa das Pretas
+   ============================================================ */
+
+.cmn-territory-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7.2;
+  height: clamp(230px, 18vw, 280px);
+  min-height: 230px;
+  max-height: 280px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(242, 183, 5, 0.35);
+  background-color: var(--cmn-offwhite, #F8F1E5);
+  box-shadow: 0 8px 24px rgba(21, 19, 15, 0.06);
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* Canvas do Mapa (Leaflet Container) */
+.cmn-territory-map__canvas {
+  width: 100%;
+  height: 100%;
+  background-color: #FAF4EB;
+  z-index: 1;
+}
+
+/* Filtro Cartográfico Editorial: Base Clara com Ruas em Bege Suave */
+.cmn-territory-map__canvas .leaflet-tile-pane {
+  filter:
+    sepia(0.3) hue-rotate(-10deg) saturate(0.9) brightness(1.02) contrast(1.05);
+}
+
+/* Polígono Orgânico do Território (Coroadinho) */
+.cmn-territory-polygon {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: opacity 0.6s ease;
+}
+
+/* ============================================================
+   PINES E MARCADORES DA REDE
+   ============================================================ */
+
+.cmn-custom-marker-wrapper {
+  background: transparent !important;
+  border: none !important;
+}
+
+.cmn-map-pin {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  animation: cmn-pin-fade-in 0.4s ease forwards;
+}
+
+.cmn-map-pin__core {
+  position: relative;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--pin-color, #E85D04);
+  border: 2px solid #FFFDF8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.cmn-map-pin--main .cmn-map-pin__core {
+  width: 20px;
+  height: 20px;
+  background-color: #E85D04;
+  border: 2px solid #FFFDF8;
+  box-shadow: 0 3px 10px rgba(232, 93, 4, 0.4);
+}
+
+.cmn-map-pin__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #FFFDF8;
+}
+
+.cmn-map-pin--main .cmn-map-pin__dot {
+  width: 6px;
+  height: 6px;
+}
+
+/* Pulso Discreto Exclusivo da Casa das Pretas */
+.cmn-map-pin__pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  margin-left: -13px;
+  border-radius: 50%;
+  background-color: rgba(232, 93, 4, 0.28);
+  animation: cmn-subtle-pulse 2.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Label Flutuante Compacto */
+.cmn-map-pin__label {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: #15130F;
+  background-color: rgba(255, 253, 248, 0.94);
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(232, 93, 4, 0.2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cmn-map-pin--main .cmn-map-pin__label {
+  opacity: 1;
+}
+
+.cmn-map-pin:hover .cmn-map-pin__core {
+  transform: scale(1.22);
+}
+
+.cmn-map-pin:hover .cmn-map-pin__label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+@keyframes cmn-pin-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cmn-subtle-pulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.8;
+  }
+
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   POPUP EDITORIAL LEAFLET
+   ============================================================ */
+
+.cmn-leaflet-popup-editorial .leaflet-popup-content-wrapper {
+  background-color: #FFF9EE !important;
+  color: #15130F !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(242, 183, 5, 0.45) !important;
+  box-shadow: 0 8px 20px rgba(21, 19, 15, 0.12) !important;
+  padding: 2px 4px !important;
+}
+
+.cmn-leaflet-popup-editorial .leaflet-popup-tip {
+  background-color: #FFF9EE !important;
+}
+
+.cmn-map-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 2px;
+}
+
+.cmn-map-popup__cat {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cmn-map-popup__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #15130F;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.cmn-map-popup__desc {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #4A443A;
+  margin: 2px 0 0 0;
+}
+
+/* ============================================================
+   FERRAMENTAS E CONTROLES DISCRETOS
+   ============================================================ */
+
+.cmn-territory-map__tools {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  display: flex;
+  gap: 4px;
+  z-index: 400;
+}
+
+.cmn-territory-map__btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background-color: rgba(255, 253, 248, 0.92);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(242, 183, 5, 0.35);
+  color: #15130F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(21, 19, 15, 0.06);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+  padding: 0;
+}
+
+.cmn-territory-map__btn:hover {
+  background-color: var(--cmn-yellow-main, #F2B705);
+  transform: scale(1.08);
+}
+
+/* Tag de Identificação Sutil */
+.cmn-territory-map__tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background-color: rgba(255, 253, 248, 0.9);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 6px;
+  border: 1px solid rgba(232, 93, 4, 0.18);
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #554D42;
+  z-index: 400;
+  pointer-events: none;
+}
+
+.cmn-territory-map__tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--cmn-orange, #E85D04);
+}
+
+/* ============================================================
+   RESPONSIVIDADE DO MAPA
+   ============================================================ */
+
+@media (max-width: 767px) {
+  .cmn-territory-map {
+    aspect-ratio: auto;
+    width: 100%;
+    height: clamp(210px, 62vw, 280px);
+    min-height: 210px;
+    max-height: 280px;
+    border-radius: 20px;
+  }
+
+  .cmn-territory-map__tag {
+    top: 8px;
+    left: 8px;
+    font-size: 8px;
+    padding: 3px 6px;
+  }
+
+  .cmn-territory-map__tools {
+    bottom: 8px;
+    right: 8px;
+  }
+
+  .cmn-territory-map__btn {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* ============================================================
+   REDUÇÃO DE MOVIMENTO (Acessibilidade)
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .cmn-map-pin__pulse {
+    animation: none !important;
+    display: none !important;
+  }
+
+  .cmn-map-pin {
+    animation: none !important;
+  }
+
+  .cmn-map-pin__core,
+  .cmn-territory-map__btn {
+    transition: none !important;
+  }
+}

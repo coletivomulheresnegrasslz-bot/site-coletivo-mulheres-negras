@@ -1,0 +1,1339 @@
+/* ============================================================
+   PÁGINA INSTITUCIONAL: NOSSO PROPÓSITO
+   Coletivo Mulheres Negras da Periferia - Casa das Pretas
+   Container Unificado, Design Editorial & Narrativa Fluida
+   ============================================================ */
+
+.cmn-page-proposito {
+  position: relative;
+  width: 100%;
+  background-color: var(--cmn-offwhite, #F8F1E5);
+  color: var(--cmn-dark, #15130F);
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   CONTAINER UNIFICADO (Idêntico ao padrão da Home)
+   ============================================================ */
+
+.cmn-institutional-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 32px;
+  box-sizing: border-box;
+}
+
+/* Badge Padrão de Seção */
+.cmn-prop-section-badge {
+  display: inline-block;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+  margin-bottom: 12px;
+}
+
+/* ============================================================
+   1. HERO INTERNO
+   ============================================================ */
+
+.cmn-prop-hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(360px, 36vw, 440px);
+  padding-top: calc(var(--header-height, 80px) + 36px);
+  padding-bottom: clamp(48px, 5vw, 64px);
+  background-color: var(--cmn-offwhite, #F8F1E5);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(232, 93, 4, 0.12);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.cmn-prop-hero__bg-accent {
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: clamp(320px, 38vw, 500px);
+  height: clamp(320px, 38vw, 500px);
+  background: radial-gradient(circle, rgba(242, 183, 5, 0.18) 0%, rgba(232, 93, 4, 0.06) 55%, transparent 75%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cmn-prop-hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 780px;
+  box-sizing: border-box;
+}
+
+.cmn-prop-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+  margin-bottom: 14px;
+}
+
+.cmn-prop-hero__wave {
+  display: block;
+  flex-shrink: 0;
+}
+
+.cmn-prop-hero__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(2.3rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 16px 0;
+}
+
+.cmn-prop-hero__title-highlight {
+  color: var(--cmn-orange, #E85D04);
+  font-weight: 800;
+}
+
+.cmn-prop-hero__desc {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: clamp(1.02rem, 1.2vw, 1.15rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: #3A342C;
+  margin: 0 0 18px 0;
+}
+
+.cmn-prop-hero__graphic {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cmn-prop-hero__graphic-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--cmn-yellow-main, #F2B705);
+}
+
+.cmn-prop-hero__graphic-dot--orange {
+  background-color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-prop-hero__graphic-line {
+  width: 44px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cmn-yellow-main, #F2B705) 0%, var(--cmn-orange, #E85D04) 65%);
+  border-radius: 2px;
+}
+
+/* ============================================================
+   2. NOSSA HISTÓRIA
+   ============================================================ */
+
+.cmn-prop-historia {
+  width: 100%;
+  padding-block: clamp(60px, 6.5vw, 96px);
+  box-sizing: border-box;
+}
+
+.cmn-prop-historia__grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(48px, 6vw, 90px);
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.cmn-prop-historia__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cmn-prop-historia__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(1.85rem, 2.5vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 18px 0;
+}
+
+.cmn-prop-historia__text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #3A342C;
+}
+
+.cmn-prop-historia__media {
+  position: relative;
+  width: 100%;
+}
+
+.cmn-prop-historia__image-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(21, 19, 15, 0.1);
+  background-color: var(--cmn-offwhite, #F8F1E5);
+}
+
+.cmn-prop-historia__image-glow {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 100px;
+  height: 100px;
+  background-color: var(--cmn-yellow-main, #F2B705);
+  border-radius: 50%;
+  opacity: 0.3;
+  filter: blur(20px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cmn-prop-historia__image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* ============================================================
+   3. A TRANSFORMAÇÃO DA CASA DAS PRETAS (ANTES → DEPOIS)
+   ============================================================ */
+
+.cmn-prop-casa {
+  width: 100%;
+  padding-block: clamp(64px, 7vw, 100px);
+  background-color: var(--cmn-offwhite-alt, #FFF8E7);
+  border-top: 1px solid rgba(232, 93, 4, 0.1);
+  border-bottom: 1px solid rgba(232, 93, 4, 0.1);
+  box-sizing: border-box;
+}
+
+.cmn-prop-casa__header {
+  margin-bottom: clamp(52px, 5.8vw, 72px);
+  max-width: 800px;
+}
+
+.cmn-prop-casa__brand {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  padding: 0;
+}
+
+.cmn-prop-casa__logo {
+  width: 140px;
+  max-width: 145px;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+  display: block;
+  margin: 0;
+  transform: translateX(-3px);
+}
+
+.cmn-prop-casa .cmn-prop-section-badge {
+  margin-bottom: 16px;
+}
+
+.cmn-prop-casa__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(1.9rem, 2.6vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 22px 0;
+  text-align: left;
+}
+
+.cmn-prop-casa__text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  max-width: 700px;
+  width: 100%;
+}
+
+.cmn-prop-casa__desc {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 1.015rem;
+  font-weight: 400;
+  line-height: 1.52;
+  letter-spacing: 0;
+  color: #4A443A;
+  margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+.cmn-prop-casa__comparison {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 5vw, 64px);
+  width: 100%;
+}
+
+.cmn-prop-casa__item {
+  width: 100%;
+  max-width: 1100px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.cmn-prop-casa--visible .cmn-prop-casa__item--antes {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.1s;
+}
+
+.cmn-prop-casa--visible .cmn-prop-casa__item--depois {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.3s;
+}
+
+.cmn-prop-casa__label-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.cmn-prop-casa__label {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #554D42;
+}
+
+.cmn-prop-casa__label--highlight {
+  color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-prop-casa__label-line {
+  flex: 1;
+  height: 1.5px;
+  background-color: rgba(232, 93, 4, 0.2);
+}
+
+.cmn-prop-casa__label-line--highlight {
+  background-color: var(--cmn-orange, #E85D04);
+  opacity: 0.6;
+}
+
+.cmn-prop-casa__image-wrapper {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(232, 93, 4, 0.2);
+  box-shadow: 0 12px 32px rgba(21, 19, 15, 0.08);
+  background-color: #FAF4EB;
+  box-sizing: border-box;
+}
+
+.cmn-prop-casa__image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Endereço Institucional da Sede (Casa das Pretas) */
+.cmn-prop-casa__address {
+  margin-top: clamp(36px, 4.5vw, 52px);
+  max-width: 1100px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  border-radius: 12px;
+  background-color: rgba(232, 93, 4, 0.06);
+  border: 1px solid rgba(232, 93, 4, 0.18);
+  font-style: normal;
+  box-sizing: border-box;
+}
+
+.cmn-prop-casa__address-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: rgba(232, 93, 4, 0.12);
+  color: var(--cmn-orange, #E85D04);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cmn-prop-casa__address-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cmn-prop-casa__address-tag {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-prop-casa__address-text {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+  color: var(--cmn-dark, #15130F);
+  margin: 0;
+}
+
+.cmn-prop-casa__address-text strong {
+  font-weight: 700;
+}
+
+/* Justificação editorial dos textos da subpágina */
+.cmn-prop-hero__desc,
+.cmn-prop-historia__text-block p,
+.cmn-prop-mv__text,
+.cmn-prop-valor-node__desc,
+.cmn-prop-atuacao__intro,
+.cmn-prop-atuacao__detail,
+.cmn-prop-eixos__desc,
+.cmn-prop-cta-final__desc {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+/* ============================================================
+   4. MISSÃO & VISÃO (Editorial Split)
+   ============================================================ */
+
+.cmn-prop-mv {
+  width: 100%;
+  padding-block: clamp(60px, 6.5vw, 96px);
+  border-bottom: 1px solid rgba(232, 93, 4, 0.12);
+  box-sizing: border-box;
+}
+
+.cmn-prop-mv__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 4vw, 56px);
+  box-sizing: border-box;
+}
+
+.cmn-prop-mv__item {
+  position: relative;
+  padding: clamp(32px, 3.5vw, 44px);
+  border-radius: 24px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.cmn-prop-mv__item--missao {
+  background: linear-gradient(145deg, #C94C24 0%, #B23D17 100%);
+  color: #FFFDF8;
+  box-shadow: 0 14px 34px rgba(201, 76, 36, 0.18);
+}
+
+.cmn-prop-mv__item--visao {
+  background-color: #FFFDF8;
+  border: 1px solid rgba(242, 183, 5, 0.35);
+  color: var(--cmn-dark, #15130F);
+  box-shadow: 0 14px 34px rgba(21, 19, 15, 0.06);
+}
+
+.cmn-prop-mv__tag {
+  display: inline-block;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  opacity: 0.85;
+}
+
+.cmn-prop-mv__item--missao .cmn-prop-mv__tag {
+  color: var(--cmn-yellow-soft, #FFF3D1);
+}
+
+.cmn-prop-mv__item--visao .cmn-prop-mv__tag {
+  color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-prop-mv__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(1.4rem, 1.8vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 14px 0;
+}
+
+.cmn-prop-mv__item--missao .cmn-prop-mv__title {
+  color: #FFFDF8;
+}
+
+.cmn-prop-mv__item--visao .cmn-prop-mv__title {
+  color: var(--cmn-dark, #15130F);
+}
+
+.cmn-prop-mv__text {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.cmn-prop-mv__item--missao .cmn-prop-mv__text {
+  color: rgba(255, 253, 248, 0.95);
+}
+
+.cmn-prop-mv__item--visao .cmn-prop-mv__text {
+  color: #3A342C;
+}
+
+/* ============================================================
+   5. NOSSOS VALORES (Sem Cards - Linha Conectada)
+   ============================================================ */
+
+.cmn-prop-valores {
+  width: 100%;
+  padding-block: clamp(60px, 6vw, 92px);
+  background-color: var(--cmn-offwhite-alt, #FFF8E7);
+  box-sizing: border-box;
+}
+
+.cmn-prop-valores__header {
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.cmn-prop-valores__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(1.9rem, 2.6vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0;
+}
+
+.cmn-prop-valores__timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(20px, 2.5vw, 36px);
+  box-sizing: border-box;
+}
+
+.cmn-prop-valor-node {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-top: 14px;
+  border-top: 2px solid rgba(232, 93, 4, 0.18);
+  box-sizing: border-box;
+}
+
+.cmn-prop-valor-node__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.cmn-prop-valor-node__num {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-prop-valor-node__bullet {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-prop-valor-node__bullet--yellow {
+  background-color: var(--cmn-yellow-main, #F2B705);
+}
+
+.cmn-prop-valor-node__bullet--terracotta {
+  background-color: var(--cmn-terracotta, #C94C24);
+}
+
+.cmn-prop-valor-node__name {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 6px 0;
+  line-height: 1.25;
+}
+
+.cmn-prop-valor-node__desc {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #554D42;
+  margin: 0;
+}
+
+/* ============================================================
+   6. FRASE DE IMPACTO EDITORIAL
+   ============================================================ */
+
+.cmn-prop-quote {
+  width: 100%;
+  padding-block: clamp(60px, 6.5vw, 92px);
+  background: linear-gradient(180deg, rgba(242, 183, 5, 0.08) 0%, rgba(232, 93, 4, 0.05) 100%),
+    var(--cmn-offwhite, #F8F1E5);
+  border-top: 1px solid rgba(232, 93, 4, 0.12);
+  border-bottom: 1px solid rgba(232, 93, 4, 0.12);
+  box-sizing: border-box;
+}
+
+.cmn-prop-quote__box {
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cmn-prop-quote__symbol {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--cmn-orange, #E85D04);
+  margin-bottom: -14px;
+  opacity: 0.8;
+}
+
+.cmn-prop-quote__text {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(1.35rem, 2.5vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--cmn-dark, #15130F);
+  max-width: 860px;
+  text-wrap: balance;
+  margin: 0 0 18px 0;
+}
+
+.cmn-prop-quote__highlight {
+  color: var(--cmn-orange, #E85D04);
+  text-decoration: underline;
+  text-decoration-color: var(--cmn-yellow-main, #F2B705);
+  text-underline-offset: 6px;
+}
+
+.cmn-prop-quote__author {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cmn-terracotta, #C94C24);
+  font-style: normal;
+}
+
+/* ============================================================
+   7. COMO ATUAMOS (Faixa Editorial com Números & Temas)
+   ============================================================ */
+
+.cmn-prop-atuacao {
+  width: 100%;
+  padding-block: clamp(64px, 6.5vw, 96px);
+  box-sizing: border-box;
+}
+
+.cmn-prop-atuacao__header {
+  max-width: 820px;
+  margin-bottom: clamp(36px, 4.5vw, 52px);
+}
+
+.cmn-prop-atuacao__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(1.9rem, 2.6vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 14px 0;
+}
+
+.cmn-prop-atuacao__intro {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 12px 0;
+}
+
+.cmn-prop-atuacao__detail {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #4A443A;
+  margin: 0;
+}
+
+/* Faixa Horizontal de Números (Sem Cards) */
+.cmn-prop-atuacao__stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  padding-block: clamp(24px, 3vw, 36px);
+  border-top: 1px solid rgba(232, 93, 4, 0.16);
+  border-bottom: 1px solid rgba(232, 93, 4, 0.16);
+  margin-bottom: clamp(36px, 4vw, 48px);
+}
+
+.cmn-prop-stat-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 16px;
+  border-right: 1px solid rgba(232, 93, 4, 0.14);
+}
+
+.cmn-prop-stat-entry:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.cmn-prop-stat-entry__number {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(2.4rem, 3.6vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-prop-stat-entry__label {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #3A342C;
+}
+
+/* Temas que Abordamos */
+.cmn-prop-atuacao__themes-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cmn-prop-atuacao__themes-heading {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-prop-atuacao__themes-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 24px;
+}
+
+.cmn-prop-atuacao__themes-grid li {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #3A342C;
+  position: relative;
+  padding-left: 14px;
+}
+
+.cmn-prop-atuacao__themes-grid li::before {
+  content: '•';
+  color: var(--cmn-orange, #E85D04);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+/* ============================================================
+   8. NOSSOS EIXOS DE ATUAÇÃO
+   ============================================================ */
+
+.cmn-prop-eixos {
+  width: 100%;
+  padding-block: clamp(60px, 6vw, 96px);
+  background-color: var(--cmn-offwhite-alt, #FFF8E7);
+  box-sizing: border-box;
+}
+
+.cmn-prop-eixos__header {
+  margin-bottom: 32px;
+}
+
+.cmn-prop-eixos__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(1.9rem, 2.6vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0;
+}
+
+.cmn-prop-eixos__strip {
+  display: flex;
+  flex-direction: column;
+}
+
+.cmn-prop-eixos__entry {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-block: 18px;
+  border-bottom: 1px solid rgba(232, 93, 4, 0.14);
+  transition: transform 0.2s ease;
+  box-sizing: border-box;
+}
+
+.cmn-prop-eixos__entry:first-child {
+  border-top: 1px solid rgba(232, 93, 4, 0.14);
+}
+
+.cmn-prop-eixos__entry:hover {
+  transform: translateX(6px);
+}
+
+.cmn-prop-eixos__num {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--cmn-orange, #E85D04);
+  min-width: 36px;
+}
+
+.cmn-prop-eixos__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cmn-prop-eixos__name {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cmn-dark, #15130F);
+  margin: 0;
+}
+
+.cmn-prop-eixos__desc {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 0.9rem;
+  color: #554D42;
+  margin: 0;
+}
+
+/* ============================================================
+   9. EQUIPE DE TRABALHO (CARROSSEL COMPACTO)
+   ============================================================ */
+
+.cmn-prop-equipe {
+  width: 100%;
+  padding-block: clamp(56px, 6vw, 88px);
+  background-color: var(--cmn-offwhite, #F8F1E5);
+  box-sizing: border-box;
+}
+
+.cmn-prop-equipe__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(28px, 3.2vw, 38px);
+}
+
+.cmn-prop-equipe__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(1.85rem, 2.5vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0;
+}
+
+.cmn-prop-equipe__controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.cmn-prop-equipe__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cmn-prop-equipe__nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(232, 93, 4, 0.35);
+  background-color: transparent;
+  color: var(--cmn-dark, #15130F);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.cmn-prop-equipe__nav-btn:hover {
+  background-color: var(--cmn-orange, #E85D04);
+  border-color: var(--cmn-orange, #E85D04);
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+.cmn-prop-equipe__viewport {
+  --team-visible: 3;
+  --team-gap: 20px;
+  width: 100%;
+  max-width: 1020px;
+  margin-inline: auto;
+  overflow: hidden;
+  padding-block: 4px 10px;
+}
+
+.cmn-prop-equipe__track {
+  display: flex;
+  gap: var(--team-gap);
+  transform: translateX(calc(-1 * var(--team-index, 0) * (100% + var(--team-gap)) / var(--team-visible)));
+  transition: transform 0.45s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1));
+  will-change: transform;
+}
+
+.cmn-prop-equipe__track--centered {
+  justify-content: center;
+}
+
+.cmn-prop-equipe__card {
+  flex: 0 0 calc((100% - (var(--team-visible) - 1) * var(--team-gap)) / var(--team-visible));
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFDF9;
+  border: 1px solid rgba(232, 93, 4, 0.14);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(21, 19, 15, 0.05);
+  transition: transform 0.25s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 0.25s ease;
+  box-sizing: border-box;
+}
+
+.cmn-prop-equipe__card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(21, 19, 15, 0.09);
+}
+
+.cmn-prop-equipe__photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.3;
+  background-color: #F4EFE6;
+  overflow: hidden;
+}
+
+.cmn-prop-equipe__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.cmn-prop-equipe__card:hover .cmn-prop-equipe__photo {
+  transform: scale(1.03);
+}
+
+.cmn-prop-equipe__card-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.cmn-prop-equipe__role {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+  line-height: 1.35;
+}
+
+.cmn-prop-equipe__name {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--cmn-dark, #15130F);
+  margin: 0;
+}
+
+.cmn-prop-equipe__nucleo {
+  align-self: flex-start;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background-color: #4A261B;
+  color: var(--cmn-offwhite, #F8F1E5);
+  line-height: 1.2;
+  margin-top: 6px;
+}
+
+.cmn-prop-equipe__nucleo--gestor {
+  background-color: #6B3E2E;
+  color: var(--cmn-offwhite, #F8F1E5);
+}
+
+.cmn-prop-equipe__nucleo--operacional {
+  background-color: #8A523B;
+  color: var(--cmn-offwhite, #F8F1E5);
+}
+
+.cmn-prop-equipe__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.cmn-prop-equipe__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background-color: rgba(232, 93, 4, 0.25);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.cmn-prop-equipe__dot--active {
+  width: 24px;
+  background-color: var(--cmn-orange, #E85D04);
+}
+
+/* ============================================================
+   10. NOVO CTA FINAL DISCRETO PARA PROJETOS
+   ============================================================ */
+
+.cmn-prop-cta-final {
+  position: relative;
+  width: 100%;
+  padding-block: clamp(72px, 7vw, 104px);
+  background-color: var(--cmn-offwhite, #F8F1E5);
+  border-top: 1px solid rgba(232, 93, 4, 0.12);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.cmn-prop-cta-final__bg-shape {
+  position: absolute;
+  bottom: -40px;
+  right: -40px;
+  width: clamp(260px, 32vw, 420px);
+  height: clamp(260px, 32vw, 420px);
+  background: radial-gradient(circle, rgba(242, 183, 5, 0.2) 0%, rgba(232, 93, 4, 0.08) 50%, transparent 75%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cmn-prop-cta-final__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 720px;
+}
+
+.cmn-prop-cta-final__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(2.1rem, 3.5vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 16px 0;
+}
+
+.cmn-prop-cta-final__highlight {
+  color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-prop-cta-final__desc {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: clamp(1.02rem, 1.2vw, 1.14rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: #3A342C;
+  margin: 0 0 26px 0;
+}
+
+.cmn-prop-cta-final__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+  text-decoration: none;
+  background: transparent;
+  padding: 0;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.cmn-prop-cta-final__cta:hover {
+  gap: 12px;
+  color: var(--cmn-terracotta, #C94C24);
+}
+
+.cmn-prop-cta-final__arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.cmn-prop-cta-final__cta:hover .cmn-prop-cta-final__arrow {
+  transform: translateX(3px);
+}
+
+/* ============================================================
+   RESPONSIVIDADE (Tablet & Mobile)
+   ============================================================ */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cmn-institutional-container {
+    padding-inline: 24px;
+  }
+
+  .cmn-prop-casa__header {
+    max-width: 90%;
+  }
+
+  .cmn-prop-casa__text-block {
+    max-width: 88%;
+  }
+
+  .cmn-prop-historia__grid {
+    gap: 36px;
+  }
+
+  .cmn-prop-valores__timeline {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .cmn-prop-atuacao__themes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .cmn-institutional-container {
+    padding-inline: 18px;
+  }
+
+  .cmn-prop-casa__logo {
+    width: 125px;
+    max-width: 130px;
+    height: auto;
+    object-position: left center;
+    transform: translateX(-2px);
+  }
+
+  .cmn-prop-casa__brand {
+    margin-bottom: 12px;
+  }
+
+  .cmn-prop-casa .cmn-prop-section-badge {
+    margin-bottom: 12px;
+  }
+
+  .cmn-prop-casa__title {
+    margin-bottom: 16px;
+  }
+
+  .cmn-prop-casa__header,
+  .cmn-prop-casa__text-block {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .cmn-prop-casa__text-block {
+    gap: 10px;
+  }
+
+  .cmn-prop-casa__desc {
+    font-size: 0.98rem;
+    line-height: 1.52;
+    text-align: justify;
+  }
+
+  .cmn-prop-casa__address {
+    align-items: flex-start;
+    padding: 16px 18px;
+    gap: 12px;
+  }
+
+  .cmn-prop-historia__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .cmn-prop-casa__comparison {
+    gap: 32px;
+  }
+
+  .cmn-prop-mv__grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .cmn-prop-valores__timeline {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .cmn-prop-atuacao__stats-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cmn-prop-stat-entry {
+    border-right: none;
+    border-bottom: 1px solid rgba(232, 93, 4, 0.14);
+    padding-bottom: 16px;
+    padding-right: 0;
+  }
+
+  .cmn-prop-stat-entry:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .cmn-prop-atuacao__themes-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .cmn-prop-eixos__entry {
+    gap: 16px;
+  }
+
+  .cmn-prop-cta-final {
+    padding-block: 56px 64px;
+  }
+}
+
+@media (max-width: 960px) {
+  .cmn-prop-equipe__viewport {
+    --team-visible: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .cmn-prop-equipe__controls-bar {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cmn-prop-equipe__viewport {
+    --team-visible: 1;
+    --team-gap: 14px;
+    max-width: 360px;
+  }
+}
+
+/* ============================================================
+   ACESSIBILIDADE: REDUÇÃO DE MOVIMENTO
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cmn-prop-casa__item,
+  .cmn-prop-eixos__entry,
+  .cmn-prop-equipe__track,
+  .cmn-prop-equipe__card,
+  .cmn-prop-equipe__photo,
+  .cmn-prop-cta-final__cta,
+  .cmn-prop-cta-final__arrow {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

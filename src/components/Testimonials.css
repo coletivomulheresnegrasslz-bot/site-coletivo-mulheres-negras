@@ -1,0 +1,361 @@
+/* ============================================================
+   SEÇÃO VOZES DO TERRITÓRIO - Coletivo Mulheres Negras da Periferia
+   Design Editorial, Humano, Contemporâneo e Ancestral
+   ============================================================ */
+
+.cmn-vozes {
+  position: relative;
+  width: 100%;
+  background-color: #EDE8E3;
+  color: var(--cmn-dark, #15130F);
+  padding-block: clamp(56px, 5.5vw, 76px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Container Global */
+.cmn-vozes__container {
+  width: 100%;
+  max-width: var(--cmn-container-width, 1200px);
+  margin-inline: auto;
+  padding-inline: var(--cmn-container-padding, clamp(20px, 3.5vw, 32px));
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(32px, 4vw, 56px);
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Scroll reveal suave */
+.cmn-vozes__col-content,
+.cmn-vozes__col-media {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cmn-vozes--visible .cmn-vozes__col-content {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.05s;
+}
+
+.cmn-vozes--visible .cmn-vozes__col-media {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+/* ============================================================
+   COLUNA ESQUERDA: CABEÇALHO & DEPOIMENTO
+   ============================================================ */
+
+.cmn-vozes__col-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 580px;
+  box-sizing: border-box;
+}
+
+.cmn-vozes__header-block {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.cmn-vozes__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+  margin-bottom: 12px;
+}
+
+.cmn-vozes__wave {
+  display: block;
+  flex-shrink: 0;
+}
+
+.cmn-vozes__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(2rem, 3.2vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0;
+}
+
+/* Bloco de Citação */
+.cmn-vozes__quote-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 10px;
+  transition: opacity 350ms ease, transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cmn-vozes__quote-block--animating {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.cmn-vozes__quote-text {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+  font-weight: 500;
+  line-height: 1.55;
+  font-style: italic;
+  text-align: justify;
+  text-justify: inter-word;
+  color: #2C261F;
+  margin: 0 0 20px 0;
+}
+
+.cmn-vozes__author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cmn-vozes__author-name {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cmn-dark, #15130F);
+}
+
+.cmn-vozes__author-role {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #655D50;
+}
+
+/* Controles de Navegação (Dots + Setas) */
+.cmn-vozes__controls {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(232, 93, 4, 0.16);
+  box-sizing: border-box;
+}
+
+.cmn-vozes__dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cmn-vozes__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: rgba(232, 93, 4, 0.25);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cmn-vozes__dot--active {
+  width: 24px;
+  border-radius: 999px;
+  background-color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-vozes__dot:hover:not(.cmn-vozes__dot--active) {
+  background-color: rgba(232, 93, 4, 0.55);
+}
+
+.cmn-vozes__arrows {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cmn-vozes__arrow-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(232, 93, 4, 0.35);
+  background-color: transparent;
+  color: var(--cmn-dark, #15130F);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.cmn-vozes__arrow-btn:hover {
+  background-color: var(--cmn-orange, #E85D04);
+  border-color: var(--cmn-orange, #E85D04);
+  color: #FFFDF8;
+  transform: scale(1.06);
+}
+
+.cmn-vozes__arrow-btn:active {
+  transform: scale(0.96);
+}
+
+/* ============================================================
+   COLUNA DIREITA: FOTOGRAFIA EDITORIAL
+   ============================================================ */
+
+.cmn-vozes__col-media {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.cmn-vozes__image-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 24px 12px 30px 14px;
+  overflow: hidden;
+  border: 1px solid rgba(242, 183, 5, 0.35);
+  box-shadow: 0 16px 40px rgba(21, 19, 15, 0.09);
+  background-color: #FAF4EB;
+  transition: opacity 350ms ease;
+  opacity: 1;
+  box-sizing: border-box;
+}
+
+.cmn-vozes__image-frame--animating {
+  opacity: 0.45;
+}
+
+.cmn-vozes__image-accent {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 100px;
+  height: 100px;
+  background-color: var(--cmn-yellow-main, #F2B705);
+  border-radius: 50%;
+  opacity: 0.25;
+  filter: blur(20px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cmn-vozes__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ============================================================
+   RESPONSIVIDADE (Tablet & Mobile)
+   ============================================================ */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cmn-vozes__container {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    padding-inline: 24px;
+  }
+
+  .cmn-vozes__title {
+    font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .cmn-vozes {
+    padding-block: 52px 60px;
+  }
+
+  .cmn-vozes__container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-inline: 18px;
+  }
+
+  .cmn-vozes__col-content {
+    display: contents;
+  }
+
+  .cmn-vozes__header-block {
+    order: 1;
+    margin-bottom: 0;
+  }
+
+  .cmn-vozes__title {
+    font-size: clamp(1.9rem, 7.5vw, 2.5rem);
+    line-height: 1.06;
+  }
+
+  .cmn-vozes__col-media {
+    order: 2;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .cmn-vozes__image-frame {
+    aspect-ratio: 16 / 11;
+    border-radius: 20px 10px 24px 12px;
+  }
+
+  .cmn-vozes__quote-block {
+    order: 3;
+    margin-top: 8px;
+  }
+
+  .cmn-vozes__quote-text {
+    font-size: clamp(0.88rem, 3.5vw, 0.98rem);
+    margin-bottom: 14px;
+  }
+
+  .cmn-vozes__controls {
+    order: 4;
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+
+  .cmn-vozes__arrow-btn {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ============================================================
+   ACESSIBILIDADE: REDUÇÃO DE MOVIMENTO
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cmn-vozes__col-content,
+  .cmn-vozes__col-media,
+  .cmn-vozes__quote-block,
+  .cmn-vozes__image-frame,
+  .cmn-vozes__arrow-btn,
+  .cmn-vozes__dot {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

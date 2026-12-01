@@ -1,0 +1,197 @@
+/* ============================================================
+   COLETIVO MULHERES NEGRAS DA PERIFERIA - CASA DAS PRETAS
+   Global Styles & Design Tokens
+   Fontes Oficiais: Montserrat (Títulos/Navegação/Botões) & Raleway (Corpo)
+   ============================================================ */
+
+:root {
+  /* ============================================================
+     PALETA OFICIAL DO COLETIVO MULHERES NEGRAS / CASA DAS PRETAS
+     ============================================================ */
+  /* Amarelo Principal (Cor Primária de Identidade) */
+  --cmn-yellow-main: #F2B705;
+  --cmn-yellow-light: #F6D66A;
+  --cmn-yellow-soft: #FFF3D1;
+
+  /* Cores Secundárias e Vibrantes da Identidade */
+  --cmn-orange: #E85D04;
+  --cmn-terracotta: #C94C24;
+  --cmn-purple: #6B2D75;
+  --cmn-purple-light: #8E4499;
+  --cmn-green: #5E7D32;
+  --cmn-green-light: #7A9F42;
+  --cmn-green-soft: #EEF4E8;
+
+  /* Neutros e Base */
+  --cmn-offwhite: #F8F1E5;
+  --cmn-offwhite-alt: #F4ECE8;
+  --cmn-dark: #15130F;
+  --cmn-black: #15130F;
+  --cmn-white: #FFFFFF;
+
+  /* Textos */
+  --cmn-text-dark: #15130F;
+  --cmn-text-muted: #4A443A;
+  --cmn-text-subtle: #756D60;
+  --cmn-text-on-dark: #F8F1E5;
+
+  /* Tipografia Oficial: Montserrat para Títulos/UI e Raleway para Textos */
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Raleway', sans-serif;
+
+  /* Espaçamento e Transições */
+  --header-height: 80px;
+  --cmn-container-width: 1200px;
+  --cmn-container-padding: clamp(20px, 3.5vw, 32px);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--cmn-offwhite);
+  color: var(--cmn-dark);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+  background-color: var(--cmn-offwhite);
+  color: var(--cmn-dark);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cmn-offwhite);
+  color: var(--cmn-dark);
+  overflow-x: hidden;
+  width: 100%;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================================
+   PADRÃO TIPOGRÁFICO OFICIAL
+   Montserrat: Títulos, Headings, Navegação, Botões, CTAs, Eyebrows
+   Raleway: Parágrafos, Descrições, Textos Corridos, Legendas, Datas
+   ============================================================ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+}
+
+p,
+blockquote,
+dd,
+dt,
+figcaption {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Accessibility Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--cmn-yellow-main);
+  outline-offset: 3px;
+}
+
+/* Selection Highlight */
+::selection {
+  background-color: var(--cmn-yellow-main);
+  color: var(--cmn-dark);
+}
+
+/* ============================================================
+   UTILITÁRIOS DE SEÇÕES CULTURAIS & IDENTIDADE VISUAL
+   ============================================================ */
+.section--offwhite {
+  background-color: var(--cmn-offwhite);
+  color: var(--cmn-dark);
+}
+
+.section--offwhite-alt {
+  background-color: var(--cmn-offwhite-alt);
+  color: var(--cmn-dark);
+}
+
+.section--yellow-light {
+  background-color: var(--cmn-yellow-soft);
+  color: var(--cmn-dark);
+}
+
+.section--yellow {
+  background-color: var(--cmn-yellow-main);
+  color: var(--cmn-dark);
+}
+
+.section--orange {
+  background-color: var(--cmn-orange);
+  color: var(--cmn-offwhite);
+}
+
+.section--terracotta {
+  background-color: var(--cmn-terracotta);
+  color: var(--cmn-offwhite);
+}
+
+.section--purple {
+  background-color: var(--cmn-purple);
+  color: var(--cmn-offwhite);
+}
+
+.section--green-soft {
+  background-color: var(--cmn-green-soft);
+  color: var(--cmn-dark);
+}
+
+.section--green {
+  background-color: var(--cmn-green);
+  color: var(--cmn-offwhite);
+}
+
+.section--dark {
+  background-color: var(--cmn-dark);
+  color: var(--cmn-offwhite);
+}

@@ -1,0 +1,13 @@
+/* ============================================================
+   APP CONTAINER STYLES
+   ============================================================ */
+
+main {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cmn-offwhite, #F8F1E5);
+  color: var(--cmn-dark, #15130F);
+}

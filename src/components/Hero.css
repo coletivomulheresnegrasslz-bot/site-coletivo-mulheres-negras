@@ -1,0 +1,371 @@
+/* ============================================================
+   HERO / PRIMEIRA SEÇÃO - Coletivo Mulheres Negras da Periferia
+   Identidade Editorial e Cultural (Posicionamento Elevado / H1 no Topo)
+   ============================================================ */
+
+.cmn-hero {
+  position: relative;
+  width: 100%;
+  height: 90vh;
+  min-height: 620px;
+  max-height: 900px;
+  display: flex;
+  align-items: flex-start;
+  /* Sobe o texto do H1 para o topo da primeira dobra */
+  overflow: hidden;
+  background-color: var(--cmn-dark, #15130F);
+  color: var(--cmn-offwhite, #F8F1E5);
+  padding-top: calc(var(--header-height, 80px) + 80px);
+  padding-bottom: 50px;
+}
+
+/* ============================================================
+   VÍDEO BACKGROUND & OVERLAY EDITORIAL
+   ============================================================ */
+
+.cmn-hero__video-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cmn-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+  /* O ajuste de cor (saturação/contraste/brilho) foi aplicado direto no arquivo de vídeo.
+     Evitamos `filter` CSS aqui porque força reprocessamento de cada frame na GPU/CPU. */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Overlay leve e lateral: garante contraste atrás do texto e preserva as cores vivas do vídeo */
+.cmn-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+      rgba(15, 12, 8, 0.58) 0%,
+      rgba(15, 12, 8, 0.34) 35%,
+      rgba(15, 12, 8, 0.12) 65%,
+      rgba(15, 12, 8, 0.03) 100%);
+}
+
+/* ============================================================
+   CONTEÚDO PRINCIPAL (Editorial, Limpo e Espaçoso)
+   ============================================================ */
+
+.cmn-hero__container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 32px 40px;
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+.cmn-hero__content {
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+/* Título de Impacto (Montserrat: forte, limpo e proporcional) */
+.cmn-hero__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(2.3rem, 4.1vw, 4.3rem);
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--cmn-offwhite, #F8F1E5);
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.cmn-hero__title-line {
+  display: block;
+}
+
+/* Palavra TRANSFORMAÇÃO em Montserrat (sem serifa, sem itálico) com Amarelo Ouro (#F2B705) */
+.cmn-hero__title-highlight {
+  display: inline-block;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-style: normal;
+  font-weight: 800;
+  color: var(--cmn-yellow-main, #F2B705);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+/* Descrição / Subtítulo (Raleway: elegante, legível e leve) */
+.cmn-hero__description {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: clamp(1rem, 1.22vw, 1.15rem);
+  line-height: 1.6;
+  font-weight: 500;
+  font-style: normal;
+  color: var(--cmn-offwhite, #F8F1E5);
+  margin-bottom: 32px;
+  max-width: 500px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+/* ============================================================
+   BOTÕES / CTAs (Montserrat 700)
+   ============================================================ */
+
+.cmn-hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  width: 100%;
+}
+
+.cmn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 13px 24px;
+  border-radius: 6px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s var(--ease-spring);
+  outline: none;
+  white-space: nowrap;
+}
+
+/* CTA Primário - Amarelo Ouro (#F2B705) */
+.cmn-btn--primary {
+  background-color: var(--cmn-yellow-main, #F2B705);
+  color: var(--cmn-dark, #15130F);
+  border: 1px solid transparent;
+}
+
+.cmn-btn--primary:hover {
+  background-color: var(--cmn-offwhite-alt, #FFF8E7);
+  color: var(--cmn-dark, #15130F);
+  transform: translateY(-1.5px);
+}
+
+.cmn-btn--primary:active {
+  transform: translateY(0);
+}
+
+.cmn-btn--primary:focus-visible {
+  outline: 2px solid var(--cmn-offwhite, #F8F1E5);
+  outline-offset: 3px;
+}
+
+.cmn-btn__icon {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s ease;
+}
+
+.cmn-btn--primary:hover .cmn-btn__icon {
+  transform: translateX(3px);
+}
+
+/* CTA Secundário - Transparente com Borda Leve */
+.cmn-btn--secondary {
+  background-color: rgba(15, 12, 8, 0.18); /* substitui o backdrop-filter (caro sobre vídeo) */
+  color: var(--cmn-offwhite, #F8F1E5);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.cmn-btn--secondary:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  transform: translateY(-1.5px);
+}
+
+.cmn-btn--secondary:active {
+  transform: translateY(0);
+}
+
+.cmn-btn--secondary:focus-visible {
+  outline: 2px solid var(--cmn-yellow-main, #F2B705);
+  outline-offset: 3px;
+}
+
+.cmn-btn__play-icon {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+
+/* ============================================================
+   TRANSIÇÃO ORGÂNICA INFERIOR (Off-White #F8F1E5)
+   ============================================================ */
+
+.cmn-hero__transition {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 44px;
+  z-index: 3;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.cmn-hero__transition-svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ============================================================
+   RESPONSIVIDADE (Mobile & Tablet)
+   ============================================================ */
+
+@media (max-width: 1080px) {
+  .cmn-hero {
+    padding-top: calc(var(--header-height, 80px) + 60px);
+  }
+
+  .cmn-hero__container {
+    padding: 0 24px 30px;
+  }
+
+  .cmn-hero__content {
+    max-width: 580px;
+  }
+}
+
+@media (max-width: 767px) {
+  .cmn-hero {
+    height: auto;
+    min-height: 90svh;
+    max-height: none;
+    padding-top: calc(var(--header-height, 80px) + 32px);
+    padding-bottom: 36px;
+    align-items: flex-start;
+    box-sizing: border-box;
+  }
+
+  .cmn-hero__video {
+    object-position: 70% center;
+  }
+
+  /* Overlay no mobile mais leve e colorido */
+  .cmn-hero__overlay {
+    background:
+      linear-gradient(180deg, rgba(15, 12, 8, 0.35) 0%, rgba(15, 12, 8, 0.05) 30%, rgba(15, 12, 8, 0.45) 100%),
+      linear-gradient(90deg, rgba(15, 12, 8, 0.58) 0%, rgba(15, 12, 8, 0.25) 100%);
+  }
+
+  .cmn-hero__container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 18px 24px;
+    box-sizing: border-box;
+  }
+
+  .cmn-hero__content {
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .cmn-hero__title {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(1.85rem, 7.5vw, 2.6rem);
+    line-height: 1.04;
+    margin-bottom: 18px;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .cmn-hero__description {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(0.92rem, 3.6vw, 1rem);
+    line-height: 1.55;
+    margin-bottom: 24px;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  /* Botões empilhados no mobile */
+  .cmn-hero__actions {
+    width: 100%;
+    max-width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    box-sizing: border-box;
+  }
+
+  .cmn-btn {
+    width: 100%;
+    max-width: 100%;
+    padding: 13px 18px;
+    font-size: 13px;
+    box-sizing: border-box;
+  }
+
+  .cmn-hero__transition {
+    height: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cmn-hero__title {
+    font-size: clamp(1.65rem, 7.2vw, 2.1rem);
+    line-height: 1.06;
+  }
+
+  .cmn-hero__description {
+    font-size: 0.88rem;
+  }
+}
+
+/* ============================================================
+   ACESSIBILIDADE / PREFERS-REDUCED-MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cmn-btn,
+  .cmn-btn__icon {
+    transition: none !important;
+  }
+}

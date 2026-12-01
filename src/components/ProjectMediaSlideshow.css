@@ -1,0 +1,68 @@
+/* ============================================================
+   PROJECT MEDIA (Clean, Full Cover, Fade Transition)
+   ============================================================ */
+
+.project-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #15130F;
+  user-select: none;
+}
+
+.project-media--empty {
+  background-color: #15130F;
+}
+
+.project-media__item {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 400ms ease, visibility 400ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.project-media__item--active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.project-media__element {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: none;
+  filter: none;
+  image-rendering: auto;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.project-media__element--video {
+  pointer-events: none;
+  transform: none;
+  filter: none;
+}
+
+.project-media__element--image {
+  pointer-events: none;
+  transform: none;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-media__item {
+    transition: none !important;
+  }
+}

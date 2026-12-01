@@ -1,0 +1,355 @@
+/* ============================================================
+   SEÇÃO APOIADORES E PARCEIROS - Coletivo Mulheres Negras da Periferia
+   Faixa Editorial Aberta (Sem Caixa) com Carrossel Contínuo de Logos
+   ============================================================ */
+
+.cmn-partners {
+  position: relative;
+  width: 100%;
+  background-color: #F5F2ED;
+  color: var(--cmn-dark, #15130F);
+  padding-block: clamp(36px, 4.2vw, 56px) clamp(44px, 4.8vw, 62px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.cmn-partners__container {
+  width: 100%;
+  max-width: var(--cmn-container-width, 1200px);
+  margin: 0 auto;
+  padding-inline: var(--cmn-container-padding, clamp(20px, 3.5vw, 32px));
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 2.6vw, 30px);
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   CABEÇALHO EDITORIAL CENTRALIZADO
+   ============================================================ */
+
+.cmn-partners__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.cmn-partners__ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--cmn-orange, #E85D04);
+  margin-bottom: 2px;
+}
+
+.cmn-partners__ornament-line {
+  width: 34px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(232, 93, 4, 0),
+    rgba(232, 93, 4, 0.55)
+  );
+}
+
+.cmn-partners__ornament-line:last-child {
+  background: linear-gradient(
+    90deg,
+    rgba(232, 93, 4, 0.55),
+    rgba(232, 93, 4, 0)
+  );
+}
+
+.cmn-partners__ornament-wave {
+  display: block;
+  flex-shrink: 0;
+}
+
+.cmn-partners__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--cmn-dark, #15130F);
+  margin: 0;
+}
+
+.cmn-partners__title-accent {
+  color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-partners__desc {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--cmn-text-muted, #4A443A);
+  margin: 2px 0 0;
+  max-width: 560px;
+}
+
+/* ============================================================
+   MARQUEE ABERTO DIRETAMENTE SOBRE O FUNDO DA SEÇÃO
+   ============================================================ */
+
+.cmn-partners__marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-block: 10px 12px;
+  --logo-scale: 1;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 9%,
+    #000 91%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 9%,
+    #000 91%,
+    transparent 100%
+  );
+}
+
+.cmn-partners__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: cmn-partners-marquee 34s linear infinite;
+}
+
+.cmn-partners__marquee:hover .cmn-partners__track,
+.cmn-partners__marquee:focus-within .cmn-partners__track {
+  animation-play-state: paused;
+}
+
+@keyframes cmn-partners-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.cmn-partners__group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.cmn-partners__slot {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Wrapper individual da logo (totalmente livre, sem fundo ou borda) */
+.cmn-partners__logo-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px clamp(26px, 3vw, 42px) 22px;
+  border-radius: 10px;
+  cursor: default;
+  outline: none;
+  transition:
+    opacity 0.28s ease,
+    transform 0.32s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.cmn-partners__logo-wrap:focus-visible {
+  outline: 2px solid var(--cmn-yellow-main, #F2B705);
+  outline-offset: 2px;
+}
+
+.cmn-partners__logo {
+  height: calc(var(--logo-h, 48px) * var(--logo-scale, 1));
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  transition: transform 0.32s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+/* Micro-legenda revelada no hover ou foco (sem alterar altura do container) */
+.cmn-partners__caption {
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  transform: translate(-50%, 4px);
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cmn-text-subtle, #756D60);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+/* Ornamento losango ancestral entre as marcas */
+.cmn-partners__diamond {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  transform: rotate(45deg);
+  border: 1.5px solid rgba(232, 93, 4, 0.35);
+  background-color: rgba(242, 183, 5, 0.28);
+  transition: opacity 0.28s ease;
+}
+
+/* Efeito editorial de holofote apenas em dispositivos com mouse/hover real */
+@media (hover: hover) {
+  .cmn-partners__marquee:hover .cmn-partners__logo-wrap {
+    opacity: 0.42;
+  }
+
+  .cmn-partners__marquee:hover .cmn-partners__diamond {
+    opacity: 0.35;
+  }
+
+  .cmn-partners__marquee .cmn-partners__logo-wrap:hover,
+  .cmn-partners__marquee .cmn-partners__logo-wrap:focus-visible {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+
+  .cmn-partners__marquee .cmn-partners__logo-wrap:hover .cmn-partners__logo,
+  .cmn-partners__marquee .cmn-partners__logo-wrap:focus-visible .cmn-partners__logo {
+    transform: scale(1.05);
+  }
+
+  .cmn-partners__marquee .cmn-partners__logo-wrap:hover .cmn-partners__caption,
+  .cmn-partners__marquee .cmn-partners__logo-wrap:focus-visible .cmn-partners__caption {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+
+.cmn-partners__header,
+.cmn-partners__marquee {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.cmn-partners--visible .cmn-partners__header,
+.cmn-partners--visible .cmn-partners__marquee {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cmn-partners--visible .cmn-partners__marquee {
+  transition-delay: 0.14s;
+}
+
+/* Linha amarela orgânica de transição na base (antes do footer) */
+.cmn-partners__wave-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  display: block;
+  pointer-events: none;
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+
+@media (max-width: 980px) {
+  .cmn-partners__marquee {
+    --logo-scale: 0.86;
+  }
+
+  .cmn-partners__track {
+    animation-duration: 30s;
+  }
+
+  .cmn-partners__logo-wrap {
+    padding: 10px 26px 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .cmn-partners {
+    padding-block: 32px 42px;
+  }
+
+  .cmn-partners__marquee {
+    --logo-scale: 0.72;
+  }
+
+  .cmn-partners__track {
+    animation-duration: 24s;
+  }
+
+  .cmn-partners__logo-wrap {
+    padding: 8px 20px 14px;
+  }
+
+  .cmn-partners__diamond {
+    width: 5px;
+    height: 5px;
+  }
+}
+
+/* ============================================================
+   ACESSIBILIDADE: REDUÇÃO DE MOVIMENTO
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .cmn-partners__header,
+  .cmn-partners__marquee,
+  .cmn-partners__logo-wrap,
+  .cmn-partners__logo {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .cmn-partners__marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .cmn-partners__group[aria-hidden='true'],
+  .cmn-partners__diamond {
+    display: none;
+  }
+
+  .cmn-partners__track {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cmn-partners__group {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 8px;
+  }
+}

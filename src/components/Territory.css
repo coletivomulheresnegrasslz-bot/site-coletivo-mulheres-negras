@@ -1,0 +1,381 @@
+/* ============================================================
+   SEÇÃO TERRITÓRIO - Coletivo Mulheres Negras da Periferia
+   Identidade: Casa das Pretas no Coroadinho, São Luís - MA
+   Design Editorial Compacto & Faixa Horizontal Cartográfica
+   ============================================================ */
+
+.cmn-territorio {
+  position: relative;
+  width: 100%;
+  background-color: #F5F2ED;
+  color: var(--cmn-dark, #15130F);
+  padding-block: clamp(64px, 6vw, 84px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   CONTAINER DA SEÇÃO (Mesmo container das seções anteriores)
+   ============================================================ */
+
+.cmn-territorio__container {
+  width: 100%;
+  max-width: var(--cmn-container-width, 1200px);
+  margin: 0 auto;
+  padding-inline: var(--cmn-container-padding, clamp(20px, 3.5vw, 32px));
+  display: grid;
+  grid-template-columns: 28% 46% 26%;
+  gap: clamp(20px, 2.5vw, 40px);
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Animação suave de entrada com IntersectionObserver */
+.cmn-territorio__col-text,
+.cmn-territorio__col-map,
+.cmn-territorio__col-legend {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cmn-territorio--visible .cmn-territorio__col-text {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.05s;
+}
+
+.cmn-territorio--visible .cmn-territorio__col-map {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.15s;
+}
+
+.cmn-territorio--visible .cmn-territorio__col-legend {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.25s;
+}
+
+/* ============================================================
+   1. COLUNA ESQUERDA: TEXTO EDITORIAL & CTA
+   ============================================================ */
+
+.cmn-territorio__col-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 380px;
+  box-sizing: border-box;
+}
+
+/* Eyebrow sutil */
+.cmn-territorio__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+}
+
+.cmn-territorio__wave {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Título Editorial Compacto */
+.cmn-territorio__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(30px, 2.8vw, 44px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 12px 0;
+  text-align: left;
+}
+
+.cmn-territorio__title-highlight {
+  color: var(--cmn-orange, #E85D04);
+  font-weight: 800;
+}
+
+/* Parágrafo Narrativo Curto */
+.cmn-territorio__desc {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: clamp(0.9rem, 1vw, 0.96rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: #3A342C;
+  margin: 0 0 16px 0;
+}
+
+/* Botão de Ação Editorial Discreto */
+.cmn-territorio__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background-color: transparent;
+  border: 1.2px solid rgba(201, 76, 36, 0.55);
+  border-radius: 999px;
+  color: var(--cmn-terracotta, #C94C24);
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.cmn-territorio__cta:hover {
+  background-color: rgba(201, 76, 36, 0.07);
+  border-color: var(--cmn-terracotta, #C94C24);
+  color: var(--cmn-dark, #15130F);
+  transform: translateX(3px);
+}
+
+.cmn-territorio__cta-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.cmn-territorio__cta:hover .cmn-territorio__cta-arrow {
+  transform: translateX(3px);
+}
+
+/* ============================================================
+   2. COLUNA CENTRAL: MAPA
+   ============================================================ */
+
+.cmn-territorio__col-map {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   3. COLUNA DIREITA: LEGENDA / REDE NO TERRITÓRIO
+   ============================================================ */
+
+.cmn-territorio__col-legend {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cmn-territorio__legend-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(232, 93, 4, 0.15);
+}
+
+.cmn-territorio__legend-title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cmn-dark, #15130F);
+  margin: 0;
+}
+
+.cmn-territorio__legend-sub {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 11px;
+  font-weight: 500;
+  color: #756D60;
+}
+
+.cmn-territorio__legend-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cmn-territorio__legend-item {
+  margin: 0;
+  padding: 0;
+}
+
+.cmn-territorio__legend-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 6px;
+  border-radius: 8px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+  box-sizing: border-box;
+}
+
+.cmn-territorio__legend-btn:hover {
+  background-color: rgba(232, 93, 4, 0.06);
+  transform: translateX(3px);
+}
+
+.cmn-territorio__legend-btn--active {
+  background-color: rgba(242, 183, 5, 0.14);
+}
+
+.cmn-territorio__legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.cmn-territorio__legend-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.cmn-territorio__legend-name {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--cmn-dark, #15130F);
+  line-height: 1.2;
+}
+
+.cmn-territorio__legend-cat {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #655D50;
+  line-height: 1.2;
+}
+
+/* ============================================================
+   RESPONSIVIDADE (768px - 1199px) - Tablet
+   ============================================================ */
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .cmn-territorio {
+    padding-block: clamp(40px, 4vw, 56px);
+  }
+
+  .cmn-territorio__container {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 32px;
+    padding-inline: 24px;
+  }
+
+  .cmn-territorio__col-text {
+    grid-column: 1 / 2;
+    max-width: 100%;
+  }
+
+  .cmn-territorio__col-legend {
+    grid-column: 2 / 3;
+    max-width: 100%;
+  }
+
+  .cmn-territorio__col-map {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   RESPONSIVIDADE (<= 767px) - Mobile
+   ============================================================ */
+
+@media (max-width: 767px) {
+  .cmn-territorio {
+    padding-block: 40px 48px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .cmn-territorio__container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-inline: 18px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .cmn-territorio__col-text {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .cmn-territorio__title {
+    font-size: clamp(26px, 7.5vw, 34px);
+    line-height: 1.02;
+    margin-bottom: 10px;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .cmn-territorio__desc {
+    font-size: clamp(0.88rem, 3.8vw, 0.95rem);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .cmn-territorio__cta {
+    align-self: flex-start;
+  }
+
+  .cmn-territorio__col-map {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .cmn-territorio__col-legend {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 4px;
+    box-sizing: border-box;
+  }
+
+  .cmn-territorio__legend-list {
+    gap: 6px;
+  }
+}
+
+/* ============================================================
+   ACESSIBILIDADE: REDUÇÃO DE MOVIMENTO
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .cmn-territorio__col-text,
+  .cmn-territorio__col-map,
+  .cmn-territorio__col-legend,
+  .cmn-territorio__cta,
+  .cmn-territorio__legend-btn {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

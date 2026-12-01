@@ -1,0 +1,394 @@
+/* ============================================================
+   SEÇÃO CHEGA JUNTO - Coletivo Mulheres Negras da Periferia
+   Composição Editorial Centralizada com Título em 2 Linhas
+   ============================================================ */
+
+.cmn-join {
+  position: relative;
+  width: 100%;
+  background-color: #EDE8E3;
+  color: var(--cmn-dark, #15130F);
+  padding-top: clamp(38px, 3.8vw, 54px);
+  padding-bottom: clamp(20px, 2.2vw, 28px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   GRAFISMOS LATERAIS DISCRETOS (DECORAÇÃO NAS BORDAS)
+   ============================================================ */
+
+/* Grafismo lateral esquerdo */
+.cmn-join__grafismo-left {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: clamp(70px, 8vw, 110px);
+  height: auto;
+  max-height: 240px;
+  opacity: 0.20;
+  pointer-events: none;
+  user-select: none;
+  object-fit: contain;
+  z-index: 0;
+}
+
+/* Grafismo ancestral na extrema direita */
+.cmn-join__grafismo-right {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: clamp(90px, 10vw, 130px);
+  height: auto;
+  opacity: 0.19;
+  pointer-events: none;
+  user-select: none;
+  object-fit: contain;
+  z-index: 0;
+}
+
+/* ============================================================
+   CONTAINER DA SEÇÃO (Mesmo container global padrão da Home)
+   ============================================================ */
+
+.cmn-join__container {
+  width: 100%;
+  max-width: var(--cmn-container-width, 1200px);
+  margin: 0 auto;
+  padding-inline: var(--cmn-container-padding, clamp(20px, 3.5vw, 32px));
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ============================================================
+   BLOCO SUPERIOR: Eyebrow + Título em 2 Linhas + Subtítulo
+   ============================================================ */
+
+.cmn-join__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 1050px;
+}
+
+/* Eyebrow - 〰 CHEGA JUNTO */
+.cmn-join__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+  margin-bottom: 8px;
+}
+
+/* Título em 2 Linhas (Centralizado no eixo da página) */
+.cmn-join__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(32px, 3.8vw, 52px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--cmn-dark, #15130F);
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Linha 1: VEM COM A GENTE TRANSFORMAR */
+.cmn-join__title-line-1 {
+  display: block;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Linha 2: O TERRITÓRIO. */
+.cmn-join__title-line-2 {
+  display: block;
+  text-align: center;
+  width: 100%;
+  margin-top: 2px;
+}
+
+/* Destaque "TRANSFORMAR" em laranja institucional */
+.cmn-join__title-highlight {
+  color: var(--cmn-orange, #E85D04);
+}
+
+/* Subtítulo / Frase de apoio */
+.cmn-join__desc {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: clamp(15px, 1.4vw, 17px);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--cmn-text-muted, #4A443A);
+  text-align: center;
+  margin: 12px auto 0;
+  max-width: 550px;
+}
+
+/* ============================================================
+   GRADE DAS 3 AÇÕES (Centralizada no Container)
+   ============================================================ */
+
+.cmn-join__actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 960px;
+  width: 100%;
+  margin: clamp(28px, 3vw, 38px) auto 0;
+  padding: 0;
+  align-items: stretch;
+  gap: 0;
+}
+
+/* Item individual de Ação */
+.cmn-join__action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 6px clamp(16px, 2.2vw, 28px);
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 4px;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.cmn-join__action-item:focus-visible {
+  outline: 2px solid var(--cmn-orange, #E85D04);
+  outline-offset: 4px;
+}
+
+/* Divisórias verticais discretas em laranja suave entre os 3 itens */
+.cmn-join__action-item:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8%;
+  height: 84%;
+  width: 1px;
+  background-color: rgba(232, 93, 4, 0.16);
+}
+
+/* Topo do item: Ícone + Título */
+.cmn-join__action-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.cmn-join__action-icon {
+  color: var(--cmn-orange, #E85D04);
+  stroke-width: 1.75;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.cmn-join__action-item:hover .cmn-join__action-icon {
+  transform: scale(1.08);
+}
+
+/* Título da Ação */
+.cmn-join__action-title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(13.5px, 1.2vw, 15px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cmn-dark, #15130F);
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Texto descritivo da Ação */
+.cmn-join__action-text {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: clamp(12.5px, 1.1vw, 13.5px);
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--cmn-text-muted, #4A443A);
+  margin: 0 0 8px;
+  max-width: 250px;
+}
+
+/* Seta simples */
+.cmn-join__action-arrow {
+  display: inline-flex;
+  align-items: center;
+  color: var(--cmn-orange, #E85D04);
+  margin-top: auto;
+  transition: transform 0.2s ease;
+}
+
+.cmn-join__action-item:hover .cmn-join__action-arrow {
+  transform: translateX(4px);
+}
+
+/* ============================================================
+   TRANSIÇÃO COM O FOOTER (Linha amarela orgânica)
+   ============================================================ */
+
+.cmn-join__wave-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ============================================================
+   SCROLL REVEAL SUAVE
+   ============================================================ */
+
+.cmn-join__header,
+.cmn-join__actions {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.cmn-join--visible .cmn-join__header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cmn-join--visible .cmn-join__actions {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.12s;
+}
+
+/* ============================================================
+   RESPONSIVIDADE (Tablet & Mobile)
+   ============================================================ */
+
+/* Tablet (768px a 1024px) */
+@media (max-width: 1024px) {
+  .cmn-join__title {
+    font-size: clamp(28px, 3.6vw, 42px);
+  }
+
+  .cmn-join__actions {
+    max-width: 100%;
+  }
+
+  .cmn-join__action-item {
+    padding: 6px 12px;
+  }
+
+  .cmn-join__grafismo-left {
+    width: 60px;
+    opacity: 0.09;
+  }
+
+  .cmn-join__grafismo-right {
+    width: 80px;
+    opacity: 0.08;
+  }
+}
+
+/* Mobile (<= 767px) */
+@media (max-width: 767px) {
+  .cmn-join {
+    padding-top: 36px;
+    padding-bottom: 32px;
+  }
+
+  .cmn-join__title {
+    font-size: clamp(26px, 7.5vw, 36px);
+    line-height: 1.1;
+  }
+
+  .cmn-join__title-line-1 {
+    white-space: normal;
+  }
+
+  .cmn-join__desc {
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  .cmn-join__actions {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+    margin-inline: auto;
+    gap: 18px;
+    margin-top: 24px;
+  }
+
+  .cmn-join__action-item {
+    padding: 6px 0 14px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cmn-join__action-top {
+    justify-content: center;
+  }
+
+  .cmn-join__action-text {
+    max-width: 280px;
+    margin-inline: auto;
+  }
+
+  /* Desativa divisória vertical no mobile */
+  .cmn-join__action-item:not(:first-child)::before {
+    display: none;
+  }
+
+  /* Divisória horizontal sutil no mobile */
+  .cmn-join__action-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: -9px;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background-color: rgba(232, 93, 4, 0.16);
+  }
+
+  /* Oculta grafismos laterais no mobile */
+  .cmn-join__grafismo-left,
+  .cmn-join__grafismo-right {
+    display: none;
+  }
+}
+
+/* Redução de Movimento */
+@media (prefers-reduced-motion: reduce) {
+
+  .cmn-join__header,
+  .cmn-join__actions,
+  .cmn-join__action-item,
+  .cmn-join__action-icon,
+  .cmn-join__action-arrow {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
