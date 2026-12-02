@@ -1,36 +1,26 @@
 import { useRef, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Newspaper } from 'lucide-react'
 import { prefetchRoute } from '../routeLoaders'
+import { fetchPublishedNews, normalizeNewsUrl } from '../lib/newsPublicService'
 import './News.css'
 
-// Imagens reais dos assets do projeto
+// Imagens reais dos assets do projeto (fallback editorial local)
 import casaDasPretas from '../assets/projetos/sub-pagina-nossoproposito/depois-casadaspretas.JPG'
 import cineCoroadinho from '../assets/projetos/cine-coroadinho/cine1.jpg'
 import pretoteca from '../assets/projetos/pretoteca/pretoteca1.jpg'
 
+const MAX_HOME_CARDS = 3
+
 /**
  * ============================================================
- * DADOS REAIS DE MATÉRIAS JORNALÍSTICAS
+ * DADOS FIXOS DE FALLBACK - MATÉRIAS JORNALÍSTICAS
  * ============================================================
- * Fonte: src/assets/projetos/impactoreconhecimento/namidia.JPG
- * Dados cruzados com: src/pages/ImpactoReconhecimentos.jsx
- *
- * PREPARADO PARA SUPABASE - Tabela futura: `news`
- * Campos previstos:
- * - id: uuid (chave primária)
- * - title: text
- * - summary: text (opcional)
- * - category: text
- * - source: text (veículo de mídia)
- * - published_at: date
- * - external_url: text
- * - image_url: text (URL no Storage do Supabase)
- * - image_alt: text
- * - is_featured: boolean
- * - is_active: boolean
+ * Mantidos no código para exibição imediata e resiliência caso
+ * o Supabase esteja indisponível. Novas notícias publicadas pelo
+ * painel administrativo entram automaticamente na frente.
  */
-const NEWS_DATA = [
+const FALLBACK_NEWS_DATA = [
   {
     id: 'news-1',
     category: 'Institucional',
@@ -66,18 +56,31 @@ const NEWS_DATA = [
   },
 ]
 
+function mergeHomeNews(remoteNews) {
+  if (!remoteNews.length) return FALLBACK_NEWS_DATA
+
+  const seenUrls = new Set(remoteNews.map((item) => normalizeNewsUrl(item.url)))
+  const remainingFallback = FALLBACK_NEWS_DATA.filter(
+    (item) => !seenUrls.has(normalizeNewsUrl(item.url))
+  )
+
+  return [...remoteNews, ...remainingFallback].slice(0, MAX_HOME_CARDS)
+}
+
 /**
  * ============================================================
  * COMPONENTE NOTÍCIAS (#noticias)
  * Coletivo Mulheres Negras da Periferia - Casa das Pretas
  *
- * Faixa editorial compacta com 3 matérias reais em linha.
- * Dados desacoplados para futura integração com Supabase.
+ * Faixa editorial na Home conectada à tabela `news` do Supabase
+ * (somente status = 'published') com fallback local garantido.
  * ============================================================
  */
 export default function News() {
   const sectionRef = useRef(null)
   const [isVisible, setIsVisible] = useState(false)
+  const [newsItems, setNewsItems] = useState(FALLBACK_NEWS_DATA)
+  const [brokenImages, setBrokenImages] = useState({})
 
   useEffect(() => {
     const el = sectionRef.current
@@ -96,6 +99,23 @@ export default function News() {
 
     observer.observe(el)
     return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    let active = true
+
+    fetchPublishedNews({ limit: MAX_HOME_CARDS })
+      .then((remoteNews) => {
+        if (!active || !remoteNews.length) return
+        setNewsItems(mergeHomeNews(remoteNews))
+      })
+      .catch((err) => {
+        console.warn('Não foi possível carregar notícias do Supabase, mantendo fallback local:', err)
+      })
+
+    return () => {
+      active = false
+    }
   }, [])
 
   return (
@@ -136,45 +156,63 @@ export default function News() {
 
         {/* Grade de Notícias - 3 colunas */}
         <div className="cmn-news__grid">
-          {NEWS_DATA.map((news) => (
-            <a
-              key={news.id}
-              href={news.url}
-              className="cmn-news__card"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Ler matéria: ${news.title}`}
-            >
-              {/* Imagem com overlay */}
-              <div className="cmn-news__card-media">
-                <img
-                  src={news.image}
-                  alt={news.imageAlt}
-                  className="cmn-news__card-img"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="cmn-news__card-overlay" aria-hidden="true" />
-                <span className="cmn-news__card-category">{news.category}</span>
-              </div>
+          {newsItems.map((news) => {
+            const hasImage = Boolean(news.image) && !brokenImages[news.id]
 
-              {/* Conteúdo textual */}
-              <div className="cmn-news__card-body">
-                <h3 className="cmn-news__card-title">{news.title}</h3>
-
-                <div className="cmn-news__card-meta">
-                  <span className="cmn-news__card-date">{news.dateDisplay}</span>
-                  <span className="cmn-news__card-separator" aria-hidden="true" />
-                  <span className="cmn-news__card-source">{news.source}</span>
+            return (
+              <a
+                key={news.id}
+                href={news.url}
+                className="cmn-news__card"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Ler matéria: ${news.title}`}
+              >
+                {/* Imagem com overlay ou capa editorial padrão quando sem foto */}
+                <div
+                  className={`cmn-news__card-media${
+                    hasImage ? '' : ' cmn-news__card-media--placeholder'
+                  }`}
+                >
+                  {hasImage ? (
+                    <img
+                      src={news.image}
+                      alt={news.imageAlt}
+                      className="cmn-news__card-img"
+                      loading="lazy"
+                      decoding="async"
+                      onError={() =>
+                        setBrokenImages((prev) => ({ ...prev, [news.id]: true }))
+                      }
+                    />
+                  ) : (
+                    <div className="cmn-news__card-placeholder" aria-hidden="true">
+                      <Newspaper size={34} strokeWidth={1.6} />
+                      <span>CASA DAS PRETAS • NA MÍDIA</span>
+                    </div>
+                  )}
+                  <div className="cmn-news__card-overlay" aria-hidden="true" />
+                  <span className="cmn-news__card-category">{news.category}</span>
                 </div>
 
-                <span className="cmn-news__card-link">
-                  LEIA A MATÉRIA
-                  <ArrowRight className="cmn-news__card-link-icon" aria-hidden="true" />
-                </span>
-              </div>
-            </a>
-          ))}
+                {/* Conteúdo textual */}
+                <div className="cmn-news__card-body">
+                  <h3 className="cmn-news__card-title">{news.title}</h3>
+
+                  <div className="cmn-news__card-meta">
+                    <span className="cmn-news__card-date">{news.dateDisplay}</span>
+                    <span className="cmn-news__card-separator" aria-hidden="true" />
+                    <span className="cmn-news__card-source">{news.source}</span>
+                  </div>
+
+                  <span className="cmn-news__card-link">
+                    LEIA A MATÉRIA
+                    <ArrowRight className="cmn-news__card-link-icon" aria-hidden="true" />
+                  </span>
+                </div>
+              </a>
+            )
+          })}
         </div>
       </div>
     </section>

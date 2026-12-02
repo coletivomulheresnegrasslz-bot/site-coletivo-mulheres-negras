@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { ArrowUpRight, Newspaper, Calendar, Globe, FileText, Download } from 'lucide-react'
 import clippingPdf from '../assets/Noticias/CLIPPING - COLETIVO MULHERS NEGRAS.pdf'
+import { fetchPublishedNews, normalizeNewsUrl } from '../lib/newsPublicService'
 import Footer from '../components/Footer'
 import './Noticias.css'
 
@@ -302,7 +303,27 @@ const NOTICIAS_DATA = [
   },
 ]
 
-const FILTROS = ['TODAS', '2025', '2024', '2023', '2022', '2021']
+function mergeAllNews(remoteNews) {
+  if (!remoteNews.length) return NOTICIAS_DATA
+
+  const mappedRemote = remoteNews.map((item) => ({
+    id: item.id,
+    ano: item.year || String(new Date().getFullYear()),
+    data: item.dateDisplay,
+    titulo: item.title,
+    veiculo: item.source,
+    url: item.url,
+    categoria: item.category,
+    imagem: item.image,
+  }))
+
+  const seenUrls = new Set(mappedRemote.map((item) => normalizeNewsUrl(item.url)))
+  const remainingLocal = NOTICIAS_DATA.filter(
+    (item) => !seenUrls.has(normalizeNewsUrl(item.url))
+  )
+
+  return [...mappedRemote, ...remainingLocal]
+}
 
 /**
  * Página Institucional: Notícias e Na Mídia (/noticias)
@@ -310,15 +331,41 @@ const FILTROS = ['TODAS', '2025', '2024', '2023', '2022', '2021']
  */
 export default function Noticias() {
   const [filtroAtivo, setFiltroAtivo] = useState('TODAS')
+  const [noticias, setNoticias] = useState(NOTICIAS_DATA)
+  const [brokenImages, setBrokenImages] = useState({})
 
   useEffect(() => {
     document.title = 'Na Mídia • Histórias que ganharam voz • Coletivo Mulheres Negras da Periferia'
   }, [])
 
+  useEffect(() => {
+    let active = true
+
+    fetchPublishedNews({ limit: 200 })
+      .then((remoteNews) => {
+        if (!active || !remoteNews.length) return
+        setNoticias(mergeAllNews(remoteNews))
+      })
+      .catch((err) => {
+        console.warn('Não foi possível carregar notícias do Supabase, mantendo acervo local:', err)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const filtrosDisponiveis = useMemo(() => {
+    const anos = Array.from(new Set(noticias.map((item) => item.ano).filter(Boolean))).sort(
+      (a, b) => Number(b) - Number(a)
+    )
+    return ['TODAS', ...anos]
+  }, [noticias])
+
   const noticiasFiltradas =
     filtroAtivo === 'TODAS'
-      ? NOTICIAS_DATA
-      : NOTICIAS_DATA.filter((item) => item.ano === filtroAtivo)
+      ? noticias
+      : noticias.filter((item) => item.ano === filtroAtivo)
 
   return (
     <div className="cmn-page-noticias">
@@ -390,7 +437,7 @@ export default function Noticias() {
 
           {/* Barra de Filtros */}
           <div className="cmn-noticias-filters" role="tablist" aria-label="Filtrar matérias por ano">
-            {FILTROS.map((ano) => (
+            {filtrosDisponiveis.map((ano) => (
               <button
                 key={ano}
                 type="button"
@@ -409,51 +456,74 @@ export default function Noticias() {
           {/* Grade de Matérias - 3 colunas desktop, 2 tablet, 1 mobile */}
           {noticiasFiltradas.length > 0 ? (
             <div className="cmn-noticias-grid">
-              {noticiasFiltradas.map((noticia) => (
-                <article key={noticia.id} className="cmn-noticias-card">
-                  {/* Placeholder Editorial Simples */}
-                  <div className="cmn-noticias-card__header">
-                    <div className="cmn-noticias-card__editorial-tag">
-                      <Newspaper size={14} aria-hidden="true" className="cmn-noticias-card__icon" />
-                      <span>{noticia.categoria}</span>
-                    </div>
-                    <span className="cmn-noticias-card__year-badge">{noticia.ano}</span>
-                  </div>
+              {noticiasFiltradas.map((noticia) => {
+                const showPhoto = Boolean(noticia.imagem) && !brokenImages[noticia.id]
 
-                  {/* Corpo do Card */}
-                  <div className="cmn-noticias-card__body">
-                    {/* Meta: Data e Veículo */}
-                    <div className="cmn-noticias-card__meta">
-                      <span className="cmn-noticias-card__date">
-                        <Calendar size={13} aria-hidden="true" className="cmn-noticias-card__meta-icon" />
-                        {noticia.data}
-                      </span>
-                      <span className="cmn-noticias-card__meta-divider" aria-hidden="true">•</span>
-                      <span className="cmn-noticias-card__source">
-                        <Globe size={13} aria-hidden="true" className="cmn-noticias-card__meta-icon" />
-                        {noticia.veiculo}
-                      </span>
-                    </div>
+                return (
+                  <article key={noticia.id} className="cmn-noticias-card">
+                    {showPhoto ? (
+                      <div className="cmn-noticias-card__media">
+                        <img
+                          src={noticia.imagem}
+                          alt={`Imagem da matéria: ${noticia.titulo}`}
+                          className="cmn-noticias-card__img"
+                          loading="lazy"
+                          decoding="async"
+                          onError={() =>
+                            setBrokenImages((prev) => ({ ...prev, [noticia.id]: true }))
+                          }
+                        />
+                        <div className="cmn-noticias-card__media-overlay" aria-hidden="true" />
+                        <span className="cmn-noticias-card__media-cat">{noticia.categoria}</span>
+                        <span className="cmn-noticias-card__year-badge cmn-noticias-card__year-badge--overlay">
+                          {noticia.ano}
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="cmn-noticias-card__header">
+                        <div className="cmn-noticias-card__editorial-tag">
+                          <Newspaper size={14} aria-hidden="true" className="cmn-noticias-card__icon" />
+                          <span>{noticia.categoria}</span>
+                        </div>
+                        <span className="cmn-noticias-card__year-badge">{noticia.ano}</span>
+                      </div>
+                    )}
 
-                    {/* Título da Matéria */}
-                    <h2 className="cmn-noticias-card__title">{noticia.titulo}</h2>
+                    {/* Corpo do Card */}
+                    <div className="cmn-noticias-card__body">
+                      {/* Meta: Data e Veículo */}
+                      <div className="cmn-noticias-card__meta">
+                        <span className="cmn-noticias-card__date">
+                          <Calendar size={13} aria-hidden="true" className="cmn-noticias-card__meta-icon" />
+                          {noticia.data}
+                        </span>
+                        <span className="cmn-noticias-card__meta-divider" aria-hidden="true">•</span>
+                        <span className="cmn-noticias-card__source">
+                          <Globe size={13} aria-hidden="true" className="cmn-noticias-card__meta-icon" />
+                          {noticia.veiculo}
+                        </span>
+                      </div>
 
-                    {/* Link de Ação */}
-                    <div className="cmn-noticias-card__footer">
-                      <a
-                        href={noticia.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="cmn-noticias-card__link"
-                        aria-label={`Ler matéria: ${noticia.titulo} no ${noticia.veiculo} (abre em nova aba)`}
-                      >
-                        <span>LER MATÉRIA</span>
-                        <ArrowUpRight size={16} className="cmn-noticias-card__link-arrow" aria-hidden="true" />
-                      </a>
+                      {/* Título da Matéria */}
+                      <h2 className="cmn-noticias-card__title">{noticia.titulo}</h2>
+
+                      {/* Link de Ação */}
+                      <div className="cmn-noticias-card__footer">
+                        <a
+                          href={noticia.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="cmn-noticias-card__link"
+                          aria-label={`Ler matéria: ${noticia.titulo} no ${noticia.veiculo} (abre em nova aba)`}
+                        >
+                          <span>LER MATÉRIA</span>
+                          <ArrowUpRight size={16} className="cmn-noticias-card__link-arrow" aria-hidden="true" />
+                        </a>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                )
+              })}
             </div>
           ) : (
             <div className="cmn-noticias-empty">
