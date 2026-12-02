@@ -74,13 +74,11 @@ function PartnerTrackGroup({ hidden = false }) {
           <div
             className="cmn-partners__logo-wrap"
             style={{ '--logo-h': `${partner.height}px` }}
-            tabIndex={hidden ? -1 : 0}
           >
             <img
               src={partner.logo}
               alt={hidden ? '' : `Logo ${partner.name}`}
               className="cmn-partners__logo"
-              loading="lazy"
               decoding="async"
               draggable="false"
             />
@@ -118,7 +116,7 @@ export default function Partners() {
           if (entry.isIntersecting) setIsVisible(true)
         })
       },
-      { threshold: 0.1 }
+      { threshold: 0.01 }
     )
 
     observer.observe(el)

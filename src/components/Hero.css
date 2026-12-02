@@ -33,6 +33,7 @@
   pointer-events: none;
 }
 
+.cmn-hero__poster,
 .cmn-hero__video {
   position: absolute;
   inset: 0;
@@ -41,16 +42,44 @@
   object-fit: cover;
   object-position: center 30%;
   display: block;
+}
+
+.cmn-hero__poster {
+  z-index: 0;
+  user-select: none;
+}
+
+.cmn-hero__video {
+  z-index: 1;
+  opacity: 0;
   /* O ajuste de cor (saturação/contraste/brilho) foi aplicado direto no arquivo de vídeo.
      Evitamos `filter` CSS aqui porque força reprocessamento de cada frame na GPU/CPU. */
   transform: translateZ(0);
   backface-visibility: hidden;
+  transition: opacity 0.4s ease;
+}
+
+.cmn-hero__video--playing {
+  opacity: 1;
+}
+
+/* Impede o botão cinza nativo de play do Safari iOS (inclusive em Modo Pouca Energia) */
+.cmn-hero__video::-webkit-media-controls,
+.cmn-hero__video::-webkit-media-controls-panel,
+.cmn-hero__video::-webkit-media-controls-play-button,
+.cmn-hero__video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  opacity: 0 !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  pointer-events: none !important;
 }
 
 /* Overlay leve e lateral: garante contraste atrás do texto e preserva as cores vivas do vídeo */
 .cmn-hero__overlay {
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: linear-gradient(90deg,
       rgba(15, 12, 8, 0.58) 0%,
       rgba(15, 12, 8, 0.34) 35%,
@@ -279,6 +308,7 @@
     box-sizing: border-box;
   }
 
+  .cmn-hero__poster,
   .cmn-hero__video {
     object-position: 70% center;
   }

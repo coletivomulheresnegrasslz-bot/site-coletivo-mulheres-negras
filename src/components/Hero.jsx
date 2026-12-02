@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Play } from 'lucide-react'
 import { prefetchRoute } from '../routeLoaders'
@@ -7,33 +8,102 @@ import './Hero.css'
  * Componente Hero / Primeira Seção do Coletivo Mulheres Negras da Periferia - Casa das Pretas
  *
  * Características:
- * - Background com vídeo institucional (home.mp4) e overlay lateral suave
- * - O lado direito preserva as cores vibrantes originais do vídeo
+ * - Background com vídeo institucional (home.mp4 / home-mobile.mp4) em autoplay silencioso
+ * - Poster estático imediato por baixo do vídeo, eliminando o botão nativo de play no iOS
+ *   (inclusive em Modo Pouca Energia) e garantindo transição suave assim que o vídeo inicia
  * - Tipografia editorial natural e proporcional (Montserrat)
  * - Palavra "TRANSFORMAÇÃO" em destaque com amarelo artesanal (#F2B705)
- * - Botões com cantos levemente arredondados (estilo editorial e cultural)
- * - Transição orgânica inferior em off-white (#F8F1E5)
  */
 export default function Hero() {
+  const videoRef = useRef(null)
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false)
+  const [videoSrc] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches
+      ? '/home-mobile.mp4'
+      : '/home.mp4'
+  )
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return undefined
+
+    // Garante atributos nativos exigidos pelo Safari iOS para autoplay inline mudo
+    video.defaultMuted = true
+    video.muted = true
+    video.playsInline = true
+    video.setAttribute('muted', '')
+    video.setAttribute('playsinline', '')
+    video.setAttribute('webkit-playsinline', '')
+
+    const attemptPlay = () => {
+      const playPromise = video.play()
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Em Modo Pouca Energia do iOS o navegador pode segurar o autoplay até o primeiro toque
+        })
+      }
+    }
+
+    attemptPlay()
+
+    const handleCanPlay = () => {
+      if (video.paused) attemptPlay()
+    }
+
+    const handleFirstInteraction = () => {
+      if (video.paused) attemptPlay()
+    }
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible' && video.paused) {
+        attemptPlay()
+      }
+    }
+
+    video.addEventListener('canplay', handleCanPlay)
+    window.addEventListener('touchstart', handleFirstInteraction, { once: true, passive: true })
+    window.addEventListener('pointerdown', handleFirstInteraction, { once: true, passive: true })
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+
+    return () => {
+      video.removeEventListener('canplay', handleCanPlay)
+      window.removeEventListener('touchstart', handleFirstInteraction)
+      window.removeEventListener('pointerdown', handleFirstInteraction)
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
+    }
+  }, [videoSrc])
+
   return (
     <section id="inicio" className="cmn-hero" aria-label="Apresentação Institucional">
-      {/* Background de Vídeo Institucional com Overlay Suave Lateral */}
+      {/* Background de Vídeo Institucional com Poster Imediato e Overlay Suave Lateral */}
       <div className="cmn-hero__video-wrapper" aria-hidden="true">
+        <img
+          src="/home-poster.webp"
+          alt=""
+          className="cmn-hero__poster"
+          fetchPriority="high"
+          decoding="async"
+        />
         <video
-          className="cmn-hero__video"
+          ref={videoRef}
+          className={`cmn-hero__video${isVideoPlaying ? ' cmn-hero__video--playing' : ''}`}
+          src={videoSrc}
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
-          poster="/home-poster.webp"
+          controls={false}
           disablePictureInPicture
+          disableRemotePlayback
           tabIndex={-1}
-        >
-          <source src="/home-mobile.mp4" type="video/mp4" media="(max-width: 900px)" />
-          <source src="/home.mp4" type="video/mp4" />
-          Seu navegador não suporta reprodução de vídeo HTML5.
-        </video>
+          onPlaying={() => setIsVideoPlaying(true)}
+          onPause={() => {
+            if (videoRef.current && !videoRef.current.ended) {
+              setIsVideoPlaying(false)
+            }
+          }}
+        />
         {/* Overlay Lateral Quente e Leve */}
         <div className="cmn-hero__overlay" />
       </div>
