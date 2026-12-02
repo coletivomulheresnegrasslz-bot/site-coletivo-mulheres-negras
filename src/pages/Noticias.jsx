@@ -1,6 +1,8 @@
 import { useState, useEffect, useMemo } from 'react'
-import { ArrowUpRight, Newspaper, Calendar, Globe, FileText, Download } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, ArrowUpRight, Newspaper, Calendar, Globe, FileText, Download } from 'lucide-react'
 import clippingPdf from '../assets/Noticias/CLIPPING - COLETIVO MULHERS NEGRAS.pdf'
+import { prefetchRoute } from '../routeLoaders'
 import { fetchPublishedNews, normalizeNewsUrl } from '../lib/newsPublicService'
 import Footer from '../components/Footer'
 import './Noticias.css'
@@ -311,16 +313,28 @@ function mergeAllNews(remoteNews) {
     ano: item.year || String(new Date().getFullYear()),
     data: item.dateDisplay,
     titulo: item.title,
+    subtitulo: item.subtitle,
     veiculo: item.source,
     url: item.url,
     categoria: item.category,
     imagem: item.image,
+    publicationType: item.publicationType,
+    isInternal: item.isInternal,
+    internalPath: item.internalPath,
   }))
 
-  const seenUrls = new Set(mappedRemote.map((item) => normalizeNewsUrl(item.url)))
-  const remainingLocal = NOTICIAS_DATA.filter(
-    (item) => !seenUrls.has(normalizeNewsUrl(item.url))
+  const seenUrls = new Set(
+    mappedRemote.map((item) => normalizeNewsUrl(item.url)).filter(Boolean)
   )
+  const seenTitles = new Set(
+    mappedRemote.map((item) => `${(item.titulo || '').trim().toLowerCase()}|${item.data}`)
+  )
+
+  const remainingLocal = NOTICIAS_DATA.filter((item) => {
+    const normalizedUrl = normalizeNewsUrl(item.url)
+    if (normalizedUrl && seenUrls.has(normalizedUrl)) return false
+    return !seenTitles.has(`${(item.titulo || '').trim().toLowerCase()}|${item.data}`)
+  })
 
   return [...mappedRemote, ...remainingLocal]
 }
@@ -507,18 +521,35 @@ export default function Noticias() {
                       {/* Título da Matéria */}
                       <h2 className="cmn-noticias-card__title">{noticia.titulo}</h2>
 
+                      {noticia.subtitulo && (
+                        <p className="cmn-noticias-card__subtitle">{noticia.subtitulo}</p>
+                      )}
+
                       {/* Link de Ação */}
                       <div className="cmn-noticias-card__footer">
-                        <a
-                          href={noticia.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="cmn-noticias-card__link"
-                          aria-label={`Ler matéria: ${noticia.titulo} no ${noticia.veiculo} (abre em nova aba)`}
-                        >
-                          <span>LER MATÉRIA</span>
-                          <ArrowUpRight size={16} className="cmn-noticias-card__link-arrow" aria-hidden="true" />
-                        </a>
+                        {noticia.isInternal && noticia.internalPath ? (
+                          <Link
+                            to={noticia.internalPath}
+                            className="cmn-noticias-card__link cmn-noticias-card__link--internal"
+                            aria-label={`Ler publicação: ${noticia.titulo}`}
+                            onMouseEnter={() => prefetchRoute('/noticias/:id')}
+                            onFocus={() => prefetchRoute('/noticias/:id')}
+                          >
+                            <span>LER PUBLICAÇÃO</span>
+                            <ArrowRight size={16} className="cmn-noticias-card__link-arrow" aria-hidden="true" />
+                          </Link>
+                        ) : (
+                          <a
+                            href={noticia.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="cmn-noticias-card__link"
+                            aria-label={`Ler matéria: ${noticia.titulo} no ${noticia.veiculo} (abre em nova aba)`}
+                          >
+                            <span>LER MATÉRIA</span>
+                            <ArrowUpRight size={16} className="cmn-noticias-card__link-arrow" aria-hidden="true" />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </article>

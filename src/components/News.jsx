@@ -17,8 +17,8 @@ const MAX_HOME_CARDS = 3
  * DADOS FIXOS DE FALLBACK - MATÉRIAS JORNALÍSTICAS
  * ============================================================
  * Mantidos no código para exibição imediata e resiliência caso
- * o Supabase esteja indisponível. Novas notícias publicadas pelo
- * painel administrativo entram automaticamente na frente.
+ * o Supabase esteja indisponível. Novas notícias externas e
+ * publicações próprias publicadas pelo painel entram na frente.
  */
 const FALLBACK_NEWS_DATA = [
   {
@@ -31,6 +31,9 @@ const FALLBACK_NEWS_DATA = [
     image: casaDasPretas,
     imageAlt: 'Fachada da Casa das Pretas após reforma, sede do Coletivo Mulheres Negras no Coroadinho',
     url: 'https://imirante.com/mirantenews/noticias/sao-luis/2024/06/02/casa-das-pretas-representatividade-formacao-e-empreendedorismo-entrelacados',
+    publicationType: 'external',
+    isInternal: false,
+    internalPath: null,
   },
   {
     id: 'news-2',
@@ -42,6 +45,9 @@ const FALLBACK_NEWS_DATA = [
     image: cineCoroadinho,
     imageAlt: 'Sessão de cinema comunitário no Cine Coroadinho, projeto do Coletivo Mulheres Negras',
     url: 'https://www.lupadobem.com/cine-coroadinho-no-maranhao-coletivo-mulheres/',
+    publicationType: 'external',
+    isInternal: false,
+    internalPath: null,
   },
   {
     id: 'news-3',
@@ -53,16 +59,31 @@ const FALLBACK_NEWS_DATA = [
     image: pretoteca,
     imageAlt: 'Atividades do projeto Caminhos das Pretas com mulheres do Coroadinho',
     url: 'https://oimparcial.com.br/entretenimento-e-cultura/2022/04/projeto-caminhos-das-pretas-realiza-atividades-com-mulheres-no-coroadinho/',
+    publicationType: 'external',
+    isInternal: false,
+    internalPath: null,
   },
 ]
+
+function makeTitleDateKey(title, date) {
+  return `${(title || '').trim().toLowerCase()}|${(date || '').slice(0, 10)}`
+}
 
 function mergeHomeNews(remoteNews) {
   if (!remoteNews.length) return FALLBACK_NEWS_DATA
 
-  const seenUrls = new Set(remoteNews.map((item) => normalizeNewsUrl(item.url)))
-  const remainingFallback = FALLBACK_NEWS_DATA.filter(
-    (item) => !seenUrls.has(normalizeNewsUrl(item.url))
+  const seenUrls = new Set(
+    remoteNews.map((item) => normalizeNewsUrl(item.url)).filter(Boolean)
   )
+  const seenKeys = new Set(
+    remoteNews.map((item) => makeTitleDateKey(item.title, item.date))
+  )
+
+  const remainingFallback = FALLBACK_NEWS_DATA.filter((item) => {
+    const normalizedUrl = normalizeNewsUrl(item.url)
+    if (normalizedUrl && seenUrls.has(normalizedUrl)) return false
+    return !seenKeys.has(makeTitleDateKey(item.title, item.date))
+  })
 
   return [...remoteNews, ...remainingFallback].slice(0, MAX_HOME_CARDS)
 }
@@ -73,7 +94,8 @@ function mergeHomeNews(remoteNews) {
  * Coletivo Mulheres Negras da Periferia - Casa das Pretas
  *
  * Faixa editorial na Home conectada à tabela `news` do Supabase
- * (somente status = 'published') com fallback local garantido.
+ * (somente status = 'published', tipos external e internal)
+ * com fallback local garantido.
  * ============================================================
  */
 export default function News() {
@@ -158,16 +180,10 @@ export default function News() {
         <div className="cmn-news__grid">
           {newsItems.map((news) => {
             const hasImage = Boolean(news.image) && !brokenImages[news.id]
+            const isInternal = Boolean(news.isInternal && news.internalPath)
 
-            return (
-              <a
-                key={news.id}
-                href={news.url}
-                className="cmn-news__card"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Ler matéria: ${news.title}`}
-              >
+            const cardContent = (
+              <>
                 {/* Imagem com overlay ou capa editorial padrão quando sem foto */}
                 <div
                   className={`cmn-news__card-media${
@@ -206,10 +222,38 @@ export default function News() {
                   </div>
 
                   <span className="cmn-news__card-link">
-                    LEIA A MATÉRIA
+                    {isInternal ? 'LER PUBLICAÇÃO' : 'LEIA A MATÉRIA'}
                     <ArrowRight className="cmn-news__card-link-icon" aria-hidden="true" />
                   </span>
                 </div>
+              </>
+            )
+
+            if (isInternal) {
+              return (
+                <Link
+                  key={news.id}
+                  to={news.internalPath}
+                  className="cmn-news__card"
+                  aria-label={`Ler publicação: ${news.title}`}
+                  onMouseEnter={() => prefetchRoute('/noticias/:id')}
+                  onFocus={() => prefetchRoute('/noticias/:id')}
+                >
+                  {cardContent}
+                </Link>
+              )
+            }
+
+            return (
+              <a
+                key={news.id}
+                href={news.url}
+                className="cmn-news__card"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Ler matéria: ${news.title}`}
+              >
+                {cardContent}
               </a>
             )
           })}

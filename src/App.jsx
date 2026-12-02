@@ -10,6 +10,7 @@ import './App.css'
 const NossoProposito = lazy(routeLoaders['/nosso-proposito'])
 const ImpactoReconhecimentos = lazy(routeLoaders['/impacto-reconhecimentos'])
 const Noticias = lazy(routeLoaders['/noticias'])
+const NoticiaDetalhe = lazy(routeLoaders['/noticias/:id'])
 const Transparencia = lazy(routeLoaders['/transparencia'])
 const TamborDeCrioula = lazy(routeLoaders['/projetos/tambor-de-crioula'])
 const TamborDeCrioulaMirim = lazy(routeLoaders['/projetos/tambor-de-crioula-mirim'])
@@ -54,6 +55,7 @@ function App() {
           <Route path="/nosso-proposito" element={<NossoProposito />} />
           <Route path="/impacto-reconhecimentos" element={<ImpactoReconhecimentos />} />
           <Route path="/noticias" element={<Noticias />} />
+          <Route path="/noticias/:id" element={<NoticiaDetalhe />} />
           <Route path="/transparencia" element={<Transparencia />} />
           <Route path="/projetos/tambor-de-crioula" element={<TamborDeCrioula />} />
           <Route path="/projetos/tambor-de-crioula-mirim" element={<TamborDeCrioulaMirim />} />

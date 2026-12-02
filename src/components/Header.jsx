@@ -89,7 +89,8 @@ export default function Header() {
   const isHome = location.pathname === '/'
   const isPropositoPage = location.pathname === '/nosso-proposito'
   const isImpactoPage = location.pathname === '/impacto-reconhecimentos'
-  const isNoticiasPage = location.pathname === '/noticias'
+  const isNoticiasPage =
+    location.pathname === '/noticias' || location.pathname.startsWith('/noticias/')
   const isTransparenciaPage = location.pathname === '/transparencia'
 
   // Detecta rolagem para alterar o fundo do header

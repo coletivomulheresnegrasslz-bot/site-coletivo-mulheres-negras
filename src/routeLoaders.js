@@ -3,6 +3,7 @@ export const routeLoaders = {
   '/nosso-proposito': () => import('./pages/NossoProposito'),
   '/impacto-reconhecimentos': () => import('./pages/ImpactoReconhecimentos'),
   '/noticias': () => import('./pages/Noticias'),
+  '/noticias/:id': () => import('./pages/NoticiaDetalhe'),
   '/transparencia': () => import('./pages/Transparencia'),
   '/projetos/tambor-de-crioula': () => import('./pages/TamborDeCrioula'),
   '/projetos/tambor-de-crioula-mirim': () => import('./pages/TamborDeCrioulaMirim'),
