@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin, User } from 'lucide-react'
+import {
+  DEFAULT_TEAM_PHOTO_POSITION,
+  fetchActiveTeamMembers,
+} from '../lib/teamPublicService'
 import Footer from '../components/Footer'
 import nossoPropositoImg from '../assets/proposito/Nossoproposito.png'
 import antesCasaImg from '../assets/projetos/sub-pagina-nossoproposito/antes-casadaspretas.JPG'
@@ -17,7 +21,7 @@ import fotoMarise from '../assets/Equipe-de-Trabalho/Marise Travassos - OPERACIO
 import fotoSara from '../assets/Equipe-de-Trabalho/Sara Emilly Costa Sousa - OPERACIONAL.jpg'
 import './NossoProposito.css'
 
-const TEAM_MEMBERS = [
+const FALLBACK_TEAM_MEMBERS = [
   {
     id: 'flavia-leticia',
     nucleo: 'Núcleo Diretor',
@@ -92,6 +96,13 @@ const TEAM_MEMBERS = [
   },
 ]
 
+function getVisibleTeamCards() {
+  if (typeof window === 'undefined') return 3
+  if (window.innerWidth <= 600) return 1
+  if (window.innerWidth <= 960) return 2
+  return 3
+}
+
 /**
  * Página Institucional: Nosso Propósito (/nosso-proposito)
  * Coletivo Mulheres Negras da Periferia - Casa das Pretas
@@ -110,13 +121,10 @@ const TEAM_MEMBERS = [
  */
 export default function NossoProposito() {
   const [casaVisible, setCasaVisible] = useState(false)
+  const [teamMembers, setTeamMembers] = useState(FALLBACK_TEAM_MEMBERS)
+  const [failedTeamPhotos, setFailedTeamPhotos] = useState({})
   const [teamIndex, setTeamIndex] = useState(0)
-  const [visibleTeamCards, setVisibleTeamCards] = useState(() => {
-    if (typeof window === 'undefined') return 3
-    if (window.innerWidth <= 600) return 1
-    if (window.innerWidth <= 960) return 2
-    return 3
-  })
+  const [visibleTeamCards, setVisibleTeamCards] = useState(getVisibleTeamCards)
   const casaRef = useRef(null)
   const teamTouchStartX = useRef(null)
 
@@ -125,17 +133,42 @@ export default function NossoProposito() {
   }, [])
 
   useEffect(() => {
+    let active = true
+
+    fetchActiveTeamMembers()
+      .then((result) => {
+        if (!active || result.status !== 'ok') return
+        const nextMaxIndex = Math.max(0, result.items.length - getVisibleTeamCards())
+        setTeamMembers(result.items)
+        setTeamIndex((prev) => Math.min(prev, nextMaxIndex))
+      })
+      .catch((err) => {
+        console.warn(
+          'Não foi possível carregar a equipe do Supabase, mantendo fallback local:',
+          err
+        )
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth <= 600) setVisibleTeamCards(1)
-      else if (window.innerWidth <= 960) setVisibleTeamCards(2)
-      else setVisibleTeamCards(3)
+      const nextVisible = getVisibleTeamCards()
+      const nextMaxIndex = Math.max(0, teamMembers.length - nextVisible)
+      setVisibleTeamCards(nextVisible)
+      setTeamIndex((prev) => Math.min(prev, nextMaxIndex))
     }
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
-  }, [])
+  }, [teamMembers.length])
 
-  const maxTeamIndex = Math.max(0, TEAM_MEMBERS.length - visibleTeamCards)
+  const maxTeamIndex = Math.max(0, teamMembers.length - visibleTeamCards)
   const safeTeamIndex = Math.min(teamIndex, maxTeamIndex)
+  const shouldCenterTeamTrack =
+    teamMembers.length > 0 && teamMembers.length < visibleTeamCards
 
   const handlePrevTeam = () => {
     if (maxTeamIndex === 0) return
@@ -152,13 +185,14 @@ export default function NossoProposito() {
   }
 
   const handleTeamTouchEnd = (e) => {
-    if (teamTouchStartX.current === null || maxTeamIndex === 0) return
+    if (teamTouchStartX.current === null) return
     const deltaX = teamTouchStartX.current - e.changedTouches[0].clientX
+    teamTouchStartX.current = null
+    if (maxTeamIndex === 0) return
     if (Math.abs(deltaX) > 40) {
       if (deltaX > 0) handleNextTeam()
       else handlePrevTeam()
     }
-    teamTouchStartX.current = null
   }
 
   // Reveal suave da seção Antes/Depois ao rolar a página
@@ -368,7 +402,7 @@ export default function NossoProposito() {
       <section
         className="cmn-prop-equipe"
         aria-label="Equipe de trabalho do Coletivo"
-        aria-roledescription="carousel"
+        aria-roledescription={teamMembers.length > 0 ? 'carousel' : undefined}
       >
         <div className="cmn-institutional-container">
           <div className="cmn-prop-equipe__header">
@@ -376,84 +410,133 @@ export default function NossoProposito() {
             <h2 className="cmn-prop-equipe__title">Quem faz o Coletivo acontecer.</h2>
           </div>
 
-          <div
-            className="cmn-prop-equipe__viewport"
-            onTouchStart={handleTeamTouchStart}
-            onTouchEnd={handleTeamTouchEnd}
-          >
-            <div
-              className="cmn-prop-equipe__track"
-              style={{ '--team-index': safeTeamIndex }}
-            >
-              {TEAM_MEMBERS.map((member) => (
-                <article key={member.id} className="cmn-prop-equipe__card">
-                  <div className="cmn-prop-equipe__photo-wrap">
-                    <img
-                      src={member.photo}
-                      alt={`${member.name} - ${member.role}`}
-                      className="cmn-prop-equipe__photo"
-                      style={{ objectPosition: member.objectPosition }}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div className="cmn-prop-equipe__card-body">
-                    <span className="cmn-prop-equipe__role">{member.role}</span>
-                    <h3 className="cmn-prop-equipe__name">{member.name}</h3>
-                    <span
-                      className={`cmn-prop-equipe__nucleo${
-                        member.nucleo === 'Núcleo Gestor'
-                          ? ' cmn-prop-equipe__nucleo--gestor'
-                          : member.nucleo === 'Núcleo Operacional'
-                            ? ' cmn-prop-equipe__nucleo--operacional'
-                            : ''
-                      }`}
-                    >
-                      {member.nucleo}
-                    </span>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
+          {teamMembers.length > 0 ? (
+            <>
+              <div
+                className="cmn-prop-equipe__viewport"
+                onTouchStart={handleTeamTouchStart}
+                onTouchEnd={handleTeamTouchEnd}
+              >
+                <div
+                  className={`cmn-prop-equipe__track${
+                    shouldCenterTeamTrack ? ' cmn-prop-equipe__track--centered' : ''
+                  }`}
+                  style={{ '--team-index': safeTeamIndex }}
+                >
+                  {teamMembers.map((member) => {
+                    const activePhoto =
+                      member.photo && !failedTeamPhotos[member.photo]
+                        ? member.photo
+                        : member.fallbackPhoto && !failedTeamPhotos[member.fallbackPhoto]
+                          ? member.fallbackPhoto
+                          : null
 
-          {maxTeamIndex > 0 && (
-            <div className="cmn-prop-equipe__controls-bar">
-              <div className="cmn-prop-equipe__nav" aria-label="Navegação do carrossel da equipe">
-                <button
-                  type="button"
-                  className="cmn-prop-equipe__nav-btn"
-                  onClick={handlePrevTeam}
-                  aria-label="Integrante anterior"
-                >
-                  <ChevronLeft size={18} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  className="cmn-prop-equipe__nav-btn"
-                  onClick={handleNextTeam}
-                  aria-label="Próxima integrante"
-                >
-                  <ChevronRight size={18} aria-hidden="true" />
-                </button>
+                    return (
+                      <article key={member.id} className="cmn-prop-equipe__card">
+                        <div className="cmn-prop-equipe__photo-wrap">
+                          {activePhoto ? (
+                            <img
+                              src={activePhoto}
+                              alt={`${member.name} - ${member.role}`}
+                              className="cmn-prop-equipe__photo"
+                              style={{
+                                objectPosition:
+                                  member.objectPosition || DEFAULT_TEAM_PHOTO_POSITION,
+                              }}
+                              loading="lazy"
+                              decoding="async"
+                              onError={() =>
+                                setFailedTeamPhotos((prev) =>
+                                  prev[activePhoto]
+                                    ? prev
+                                    : { ...prev, [activePhoto]: true }
+                                )
+                              }
+                            />
+                          ) : (
+                            <div
+                              className="cmn-prop-equipe__photo-placeholder"
+                              aria-hidden="true"
+                            >
+                              <span className="cmn-prop-equipe__photo-placeholder-badge">
+                                <User size={30} strokeWidth={1.6} />
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                        <div className="cmn-prop-equipe__card-body">
+                          <span className="cmn-prop-equipe__role">{member.role}</span>
+                          <h3 className="cmn-prop-equipe__name">{member.name}</h3>
+                          <span
+                            className={`cmn-prop-equipe__nucleo${
+                              member.nucleo === 'Núcleo Gestor'
+                                ? ' cmn-prop-equipe__nucleo--gestor'
+                                : member.nucleo === 'Núcleo Operacional'
+                                  ? ' cmn-prop-equipe__nucleo--operacional'
+                                  : ''
+                            }`}
+                          >
+                            {member.nucleo}
+                          </span>
+                        </div>
+                      </article>
+                    )
+                  })}
+                </div>
               </div>
-            </div>
-          )}
 
-          {maxTeamIndex > 0 && (
-            <div className="cmn-prop-equipe__dots" role="tablist" aria-label="Posição no carrossel">
-              {Array.from({ length: maxTeamIndex + 1 }).map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  role="tab"
-                  aria-selected={safeTeamIndex === idx}
-                  aria-label={`Ir para o slide ${idx + 1}`}
-                  className={`cmn-prop-equipe__dot${safeTeamIndex === idx ? ' cmn-prop-equipe__dot--active' : ''}`}
-                  onClick={() => setTeamIndex(idx)}
-                />
-              ))}
-            </div>
+              {maxTeamIndex > 0 && (
+                <div className="cmn-prop-equipe__controls-bar">
+                  <div
+                    className="cmn-prop-equipe__nav"
+                    aria-label="Navegação do carrossel da equipe"
+                  >
+                    <button
+                      type="button"
+                      className="cmn-prop-equipe__nav-btn"
+                      onClick={handlePrevTeam}
+                      aria-label="Integrante anterior"
+                    >
+                      <ChevronLeft size={18} aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      className="cmn-prop-equipe__nav-btn"
+                      onClick={handleNextTeam}
+                      aria-label="Próxima integrante"
+                    >
+                      <ChevronRight size={18} aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {maxTeamIndex > 0 && (
+                <div
+                  className="cmn-prop-equipe__dots"
+                  role="tablist"
+                  aria-label="Posição no carrossel"
+                >
+                  {Array.from({ length: maxTeamIndex + 1 }).map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      role="tab"
+                      aria-selected={safeTeamIndex === idx}
+                      aria-label={`Ir para o slide ${idx + 1}`}
+                      className={`cmn-prop-equipe__dot${
+                        safeTeamIndex === idx ? ' cmn-prop-equipe__dot--active' : ''
+                      }`}
+                      onClick={() => setTeamIndex(idx)}
+                    />
+                  ))}
+                </div>
+              )}
+            </>
+          ) : (
+            <p className="cmn-prop-equipe__empty" role="status">
+              A equipe de trabalho está sendo atualizada no momento.
+            </p>
           )}
         </div>
       </section>
