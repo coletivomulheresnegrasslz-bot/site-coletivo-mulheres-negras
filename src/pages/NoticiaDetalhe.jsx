@@ -13,6 +13,13 @@ import {
 } from 'lucide-react'
 import { prefetchRoute } from '../routeLoaders'
 import { fetchPublishedInternalNewsById } from '../lib/newsPublicService'
+import {
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_ALT,
+  NOINDEX_ROBOTS,
+  SITE_NAME,
+  applyPageSeo,
+} from '../lib/seoConfig'
 import Footer from '../components/Footer'
 import './NoticiaDetalhe.css'
 
@@ -91,14 +98,40 @@ export default function NoticiaDetalhe() {
   }, [id, currentKey])
 
   useEffect(() => {
+    const canonicalPath = id ? `/noticias/${id}` : '/noticias'
+
     if (article?.title) {
-      document.title = `${article.title} • Na Mídia • Coletivo Mulheres Negras da Periferia`
+      const rawSummary =
+        article.subtitle ||
+        (article.content || '').replace(/\s+/g, ' ').trim().slice(0, 155)
+      const description =
+        rawSummary ||
+        `Publicação oficial do ${SITE_NAME} (Casa das Pretas), no Coroadinho, São Luís - MA.`
+
+      applyPageSeo({
+        title: `${article.title} • Na Mídia • ${SITE_NAME}`,
+        description,
+        canonicalPath,
+        ogType: 'article',
+        image: article.fullImage || article.image || DEFAULT_OG_IMAGE,
+        imageAlt: article.imageAlt || DEFAULT_OG_IMAGE_ALT,
+      })
     } else if (status === 'not_found') {
-      document.title = 'Publicação não encontrada • Coletivo Mulheres Negras da Periferia'
+      applyPageSeo({
+        title: `Publicação não encontrada • ${SITE_NAME}`,
+        description: `A publicação solicitada não foi encontrada no portal oficial do ${SITE_NAME}.`,
+        canonicalPath: '/noticias',
+        robots: NOINDEX_ROBOTS,
+      })
     } else {
-      document.title = 'Publicação • Coletivo Mulheres Negras da Periferia'
+      applyPageSeo({
+        title: `Publicação • ${SITE_NAME}`,
+        description: `Publicação oficial do ${SITE_NAME} (Casa das Pretas), no Coroadinho, São Luís - MA.`,
+        canonicalPath,
+        ogType: 'article',
+      })
     }
-  }, [article, status])
+  }, [article, status, id])
 
   const paragraphs = useMemo(
     () => parsePlainTextParagraphs(article?.content || ''),

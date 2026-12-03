@@ -17,11 +17,37 @@
           "value": "public, max-age=2592000"
         }
       ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
     }
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/|robots\\.txt$|sitemap\\.xml$|favicon\\.png$|og-image\\.jpg$|logo-coletivo\\.png$|home\\.mp4$|home-mobile\\.mp4$|home-poster\\.webp$).*)",
       "destination": "/index.html"
     }
   ]

@@ -364,7 +364,7 @@ export default function Noticias() {
   const [brokenImages, setBrokenImages] = useState({})
 
   useEffect(() => {
-    document.title = 'Na Mídia • Histórias que ganharam voz • Coletivo Mulheres Negras da Periferia'
+    document.title = 'Na Mídia • Coletivo Mulheres Negras da Periferia'
   }, [])
 
   useEffect(() => {

@@ -49,13 +49,13 @@ export default function Proposito() {
           {/* Parágrafos Institucionais */}
           <div className="cmn-proposito__body">
             <p className="cmn-proposito__paragraph">
-              Nasce em 2019, no Coroadinho, em São Luís-MA, com foco no fortalecimento e emancipação
-              de mulheres, crianças, adolescentes e jovens periféricos em situação de vulnerabilidades
-              sociais.
+              O Coletivo Mulheres Negras da Periferia (Casa das Pretas) nasce em 2019, no
+              Coroadinho, em São Luís - MA, com foco no fortalecimento e na emancipação de mulheres,
+              crianças, adolescentes e jovens periféricos em situação de vulnerabilidades sociais.
             </p>
 
             <p className="cmn-proposito__paragraph">
-              Coletivo ancestral e antirracista, atua por meio da cultura, educação,
+              Organização ancestral e antirracista no Maranhão, atua por meio da cultura, educação,
               profissionalização, empreendedorismo e soberania alimentar, promovendo diversidade,
               inclusão e o fortalecimento do território.
             </p>

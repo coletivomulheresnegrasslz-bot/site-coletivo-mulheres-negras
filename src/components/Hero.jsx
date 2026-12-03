@@ -120,8 +120,8 @@ export default function Hero() {
 
           {/* Subtítulo / Descrição de Propósito */}
           <p className="cmn-hero__description">
-            Do Coroadinho, mulheres negras transformam o território por meio da cultura,
-            da memória, do cuidado e da luta por direitos.
+            No Coroadinho, em São Luís (MA), o Coletivo Mulheres Negras da Periferia transforma
+            o território por meio da cultura, da memória, do cuidado e da luta por direitos.
           </p>
 
           {/* Grupo de Ações / CTAs Editoriais */}
@@ -129,7 +129,7 @@ export default function Hero() {
             <Link
               to="/nosso-proposito"
               className="cmn-btn cmn-btn--primary"
-              aria-label="Conheça a história do Coletivo Mulheres Negras"
+              aria-label="Conheça a história do Coletivo Mulheres Negras da Periferia"
               onMouseEnter={() => prefetchRoute('/nosso-proposito')}
               onFocus={() => prefetchRoute('/nosso-proposito')}
             >

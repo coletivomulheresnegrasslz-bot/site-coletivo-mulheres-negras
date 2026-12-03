@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
+import RouteSeo from './components/RouteSeo'
 import ScrollToTop from './components/ScrollToTop'
 import Home from './pages/Home'
 import { routeLoaders } from './routeLoaders'
@@ -47,6 +48,7 @@ const routeFallback = (
 function App() {
   return (
     <BrowserRouter>
+      <RouteSeo />
       <ScrollToTop />
       <Header />
       <Suspense fallback={routeFallback}>

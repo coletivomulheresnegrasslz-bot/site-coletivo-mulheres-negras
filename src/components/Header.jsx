@@ -310,7 +310,7 @@ export default function Header() {
         <a
           href="/"
           className="cmn-header__logo-link"
-          aria-label="Coletivo Mulheres Negras - Casa das Pretas (Início)"
+          aria-label="Coletivo Mulheres Negras da Periferia - Casa das Pretas (Início)"
           onClick={handleLogoClick}
         >
           <img
@@ -562,7 +562,7 @@ export default function Header() {
         <a
           href={isHome ? '#apoie' : '/#apoie'}
           className="cmn-header__cta cmn-header__cta--desktop"
-          aria-label="Apoie o Coletivo Mulheres Negras"
+          aria-label="Apoie o Coletivo Mulheres Negras da Periferia"
           onClick={handleApoieClick}
         >
           <span className="cmn-header__cta-label">APOIE</span>
@@ -770,7 +770,7 @@ export default function Header() {
           <a
             href={isHome ? '#apoie' : '/#apoie'}
             className="cmn-header__cta cmn-header__cta--mobile"
-            aria-label="Apoie o Coletivo Mulheres Negras"
+            aria-label="Apoie o Coletivo Mulheres Negras da Periferia"
             onClick={handleApoieClick}
           >
             <span className="cmn-header__cta-label">APOIE</span>
