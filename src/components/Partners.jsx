@@ -1,4 +1,8 @@
-import { useRef, useEffect, useState } from 'react'
+import { useRef, useEffect, useMemo, useState } from 'react'
+import {
+  fetchActivePartners,
+  mergePartnersWithLocal,
+} from '../lib/partnersPublicService'
 import './Partners.css'
 
 // Logos otimizadas com fundo transparente a partir de src/assets/parceiros
@@ -66,29 +70,56 @@ const PARTNERS = [
   },
 ]
 
-function PartnerTrackGroup({ hidden = false }) {
+function PartnerTrackGroup({ partners, hidden = false, onRemoteImageError }) {
   return (
     <ul className="cmn-partners__group" aria-hidden={hidden || undefined}>
-      {PARTNERS.map((partner) => (
-        <li key={hidden ? `${partner.id}-dup` : partner.id} className="cmn-partners__slot">
-          <div
-            className="cmn-partners__logo-wrap"
-            style={{ '--logo-h': `${partner.height}px` }}
-          >
+      {partners.map((partner) => {
+        const content = (
+          <>
             <img
               src={partner.logo}
               alt={hidden ? '' : `Logo ${partner.name}`}
               className="cmn-partners__logo"
               decoding="async"
               draggable="false"
+              onError={
+                partner.fromSupabase
+                  ? () => onRemoteImageError?.(partner.id)
+                  : undefined
+              }
             />
             <span className="cmn-partners__caption" aria-hidden="true">
               {partner.label}
             </span>
-          </div>
-          <span className="cmn-partners__diamond" aria-hidden="true" />
-        </li>
-      ))}
+          </>
+        )
+
+        return (
+          <li key={hidden ? `${partner.id}-dup` : partner.id} className="cmn-partners__slot">
+            {partner.websiteUrl ? (
+              <a
+                href={partner.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={hidden ? -1 : undefined}
+                aria-label={hidden ? undefined : `Visitar site de ${partner.name}`}
+                className="cmn-partners__logo-wrap cmn-partners__logo-wrap--link"
+                style={{ '--logo-h': `${partner.height}px` }}
+              >
+                {content}
+              </a>
+            ) : (
+              <div
+                className="cmn-partners__logo-wrap"
+                style={{ '--logo-h': `${partner.height}px` }}
+              >
+                {content}
+              </div>
+            )}
+            <span className="cmn-partners__diamond" aria-hidden="true" />
+          </li>
+        )
+      })}
     </ul>
   )
 }
@@ -100,11 +131,14 @@ function PartnerTrackGroup({ hidden = false }) {
  *
  * Faixa editorial aberta (sem caixa) com carrossel contínuo de logos
  * transparentes calibradas opticamente, separadores geométricos e pausa no hover.
+ * Mantém os 7 parceiros locais e acrescenta novos registros ativos do Supabase.
  * ============================================================
  */
 export default function Partners() {
   const sectionRef = useRef(null)
   const [isVisible, setIsVisible] = useState(false)
+  const [remotePartners, setRemotePartners] = useState([])
+  const [failedRemoteIds, setFailedRemoteIds] = useState({})
 
   useEffect(() => {
     const el = sectionRef.current
@@ -122,6 +156,37 @@ export default function Partners() {
     observer.observe(el)
     return () => observer.disconnect()
   }, [])
+
+  useEffect(() => {
+    let active = true
+
+    fetchActivePartners()
+      .then((result) => {
+        if (!active || result.status !== 'ok') return
+        setRemotePartners(result.items)
+      })
+      .catch((err) => {
+        console.warn(
+          'Não foi possível carregar novos parceiros do Supabase, mantendo os parceiros locais:',
+          err
+        )
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const partners = useMemo(() => {
+    const validRemote = remotePartners.filter((item) => !failedRemoteIds[item.id])
+    return mergePartnersWithLocal(PARTNERS, validRemote)
+  }, [remotePartners, failedRemoteIds])
+
+  const handleRemoteImageError = (partnerId) => {
+    setFailedRemoteIds((prev) =>
+      prev[partnerId] ? prev : { ...prev, [partnerId]: true }
+    )
+  }
 
   return (
     <section
@@ -162,8 +227,15 @@ export default function Partners() {
 
         <div className="cmn-partners__marquee">
           <div className="cmn-partners__track">
-            <PartnerTrackGroup />
-            <PartnerTrackGroup hidden />
+            <PartnerTrackGroup
+              partners={partners}
+              onRemoteImageError={handleRemoteImageError}
+            />
+            <PartnerTrackGroup
+              partners={partners}
+              hidden
+              onRemoteImageError={handleRemoteImageError}
+            />
           </div>
         </div>
       </div>

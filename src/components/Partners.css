@@ -161,6 +161,12 @@
     transform 0.32s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
+.cmn-partners__logo-wrap--link {
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
 .cmn-partners__logo-wrap:focus-visible {
   outline: 2px solid var(--cmn-yellow-main, #F2B705);
   outline-offset: 2px;
