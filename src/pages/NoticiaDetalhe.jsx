@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   Calendar,
   Check,
+  Clock,
   FileSearch,
   Globe,
   Newspaper,
@@ -33,6 +34,12 @@ function parsePlainTextParagraphs(text) {
         .filter(Boolean)
     )
     .filter((lines) => lines.length > 0)
+}
+
+function estimateReadingMinutes(text) {
+  if (!text || typeof text !== 'string') return 1
+  const words = text.trim().split(/\s+/).filter(Boolean).length
+  return Math.max(1, Math.ceil(words / 200))
 }
 
 /**
@@ -95,6 +102,11 @@ export default function NoticiaDetalhe() {
 
   const paragraphs = useMemo(
     () => parsePlainTextParagraphs(article?.content || ''),
+    [article?.content]
+  )
+
+  const readingMinutes = useMemo(
+    () => estimateReadingMinutes(article?.content || ''),
     [article?.content]
   )
 
@@ -284,24 +296,54 @@ export default function NoticiaDetalhe() {
               </figure>
 
               {/* Corpo Textual Seguro (Texto Puro sem HTML Arbitrário) */}
-              <div className="cmn-artigo__content">
-                {paragraphs.length > 0 ? (
-                  paragraphs.map((lines, paragraphIndex) => (
-                    <p key={paragraphIndex} className="cmn-artigo__paragraph">
-                      {lines.map((line, lineIndex) => (
-                        <Fragment key={lineIndex}>
-                          {lineIndex > 0 && <br />}
-                          {line}
-                        </Fragment>
-                      ))}
+              <section className="cmn-artigo__sheet" aria-label="Texto da publicação">
+                <div className="cmn-artigo__sheet-header">
+                  <div className="cmn-artigo__sheet-meta">
+                    {(article.dateLong || article.dateDisplay) && (
+                      <span className="cmn-artigo__sheet-item">
+                        <Calendar size={14} className="cmn-artigo__meta-icon" aria-hidden="true" />
+                        <span>
+                          Publicado em{' '}
+                          <time dateTime={article.date || undefined}>
+                            {article.dateLong || article.dateDisplay}
+                          </time>
+                        </span>
+                      </span>
+                    )}
+
+                    {article.source && (
+                      <span className="cmn-artigo__sheet-item">
+                        <Globe size={14} className="cmn-artigo__meta-icon" aria-hidden="true" />
+                        <span>Por {article.source}</span>
+                      </span>
+                    )}
+                  </div>
+
+                  <span className="cmn-artigo__reading-pill">
+                    <Clock size={13} aria-hidden="true" />
+                    <span>{readingMinutes} min de leitura</span>
+                  </span>
+                </div>
+
+                <div className="cmn-artigo__content">
+                  {paragraphs.length > 0 ? (
+                    paragraphs.map((lines, paragraphIndex) => (
+                      <p key={paragraphIndex} className="cmn-artigo__paragraph">
+                        {lines.map((line, lineIndex) => (
+                          <Fragment key={lineIndex}>
+                            {lineIndex > 0 && <br />}
+                            {line}
+                          </Fragment>
+                        ))}
+                      </p>
+                    ))
+                  ) : (
+                    <p className="cmn-artigo__paragraph cmn-artigo__paragraph--muted">
+                      Esta publicação ainda não possui texto completo disponível.
                     </p>
-                  ))
-                ) : (
-                  <p className="cmn-artigo__paragraph cmn-artigo__paragraph--muted">
-                    Esta publicação ainda não possui texto completo disponível.
-                  </p>
-                )}
-              </div>
+                  )}
+                </div>
+              </section>
 
               {/* Rodapé da Publicação */}
               <footer className="cmn-artigo__footer">
