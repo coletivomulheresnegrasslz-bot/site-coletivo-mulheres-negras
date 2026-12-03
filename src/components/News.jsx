@@ -2,7 +2,12 @@ import { useRef, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Newspaper } from 'lucide-react'
 import { prefetchRoute } from '../routeLoaders'
-import { fetchPublishedNews, normalizeNewsUrl } from '../lib/newsPublicService'
+import { isSupabaseConfigured } from '../lib/supabase'
+import {
+  fetchPublishedNews,
+  getCachedPublishedNews,
+  normalizeNewsUrl,
+} from '../lib/newsPublicService'
 import './News.css'
 
 // Imagens reais dos assets do projeto (fallback editorial local)
@@ -101,7 +106,15 @@ function mergeHomeNews(remoteNews) {
 export default function News() {
   const sectionRef = useRef(null)
   const [isVisible, setIsVisible] = useState(false)
-  const [newsItems, setNewsItems] = useState(FALLBACK_NEWS_DATA)
+  const [initialState] = useState(() => {
+    const cached = getCachedPublishedNews()
+    return {
+      items: cached !== null ? mergeHomeNews(cached) : FALLBACK_NEWS_DATA,
+      loading: isSupabaseConfigured && cached === null,
+    }
+  })
+  const [newsItems, setNewsItems] = useState(initialState.items)
+  const [loadingRemote, setLoadingRemote] = useState(initialState.loading)
   const [brokenImages, setBrokenImages] = useState({})
 
   useEffect(() => {
@@ -124,15 +137,22 @@ export default function News() {
   }, [])
 
   useEffect(() => {
+    if (!isSupabaseConfigured) return undefined
+
     let active = true
 
-    fetchPublishedNews({ limit: MAX_HOME_CARDS })
+    fetchPublishedNews({ limit: 200 })
       .then((remoteNews) => {
-        if (!active || !remoteNews.length) return
+        if (!active) return
         setNewsItems(mergeHomeNews(remoteNews))
       })
       .catch((err) => {
         console.warn('Não foi possível carregar notícias do Supabase, mantendo fallback local:', err)
+      })
+      .finally(() => {
+        if (active) {
+          setLoadingRemote(false)
+        }
       })
 
     return () => {
@@ -178,7 +198,23 @@ export default function News() {
 
         {/* Grade de Notícias - 3 colunas */}
         <div className="cmn-news__grid">
-          {newsItems.map((news) => {
+          {loadingRemote
+            ? Array.from({ length: MAX_HOME_CARDS }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="cmn-news__card cmn-news__card--skeleton"
+                  aria-hidden="true"
+                >
+                  <div className="cmn-news__skeleton-media" />
+                  <div className="cmn-news__card-body">
+                    <div className="cmn-news__skeleton-line cmn-news__skeleton-line--title" />
+                    <div className="cmn-news__skeleton-line cmn-news__skeleton-line--short" />
+                    <div className="cmn-news__skeleton-line cmn-news__skeleton-line--meta" />
+                    <div className="cmn-news__skeleton-line cmn-news__skeleton-line--cta" />
+                  </div>
+                </div>
+              ))
+            : newsItems.map((news) => {
             const hasImage = Boolean(news.image) && !brokenImages[news.id]
             const isInternal = Boolean(news.isInternal && news.internalPath)
 

@@ -1,3 +1,5 @@
+import { prefetchPublishedNews } from './lib/newsPublicService'
+
 // Mapeamento central de loaders dinâmicos para code splitting e prefetch sob demanda
 export const routeLoaders = {
   '/nosso-proposito': () => import('./pages/NossoProposito'),
@@ -23,7 +25,11 @@ const prefetchedRoutes = new Set()
  * mantendo o F5 leve e tornando a navegação interna instantânea.
  */
 export function prefetchRoute(path) {
-  if (!path || prefetchedRoutes.has(path)) return
+  if (!path) return
+  if (path === '/noticias') {
+    prefetchPublishedNews()
+  }
+  if (prefetchedRoutes.has(path)) return
   const loader = routeLoaders[path]
   if (!loader) return
   prefetchedRoutes.add(path)

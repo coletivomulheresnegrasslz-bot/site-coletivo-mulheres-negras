@@ -3,9 +3,16 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Newspaper, Calendar, Globe, FileText, Download } from 'lucide-react'
 import clippingPdf from '../assets/Noticias/CLIPPING - COLETIVO MULHERS NEGRAS.pdf'
 import { prefetchRoute } from '../routeLoaders'
-import { fetchPublishedNews, normalizeNewsUrl } from '../lib/newsPublicService'
+import { isSupabaseConfigured } from '../lib/supabase'
+import {
+  fetchPublishedNews,
+  getCachedPublishedNews,
+  normalizeNewsUrl,
+} from '../lib/newsPublicService'
 import Footer from '../components/Footer'
 import './Noticias.css'
+
+const SKELETON_CARD_COUNT = 6
 
 /**
  * ============================================================
@@ -345,7 +352,15 @@ function mergeAllNews(remoteNews) {
  */
 export default function Noticias() {
   const [filtroAtivo, setFiltroAtivo] = useState('TODAS')
-  const [noticias, setNoticias] = useState(NOTICIAS_DATA)
+  const [initialState] = useState(() => {
+    const cached = getCachedPublishedNews()
+    return {
+      noticias: cached !== null ? mergeAllNews(cached) : NOTICIAS_DATA,
+      loading: isSupabaseConfigured && cached === null,
+    }
+  })
+  const [noticias, setNoticias] = useState(initialState.noticias)
+  const [loadingRemote, setLoadingRemote] = useState(initialState.loading)
   const [brokenImages, setBrokenImages] = useState({})
 
   useEffect(() => {
@@ -353,15 +368,22 @@ export default function Noticias() {
   }, [])
 
   useEffect(() => {
+    if (!isSupabaseConfigured) return undefined
+
     let active = true
 
     fetchPublishedNews({ limit: 200 })
       .then((remoteNews) => {
-        if (!active || !remoteNews.length) return
+        if (!active) return
         setNoticias(mergeAllNews(remoteNews))
       })
       .catch((err) => {
         console.warn('Não foi possível carregar notícias do Supabase, mantendo acervo local:', err)
+      })
+      .finally(() => {
+        if (active) {
+          setLoadingRemote(false)
+        }
       })
 
     return () => {
@@ -450,27 +472,48 @@ export default function Noticias() {
           </aside>
 
           {/* Barra de Filtros */}
-          <div className="cmn-noticias-filters" role="tablist" aria-label="Filtrar matérias por ano">
-            {filtrosDisponiveis.map((ano) => (
-              <button
-                key={ano}
-                type="button"
-                role="tab"
-                aria-selected={filtroAtivo === ano}
-                className={`cmn-noticias-filter-btn ${
-                  filtroAtivo === ano ? 'cmn-noticias-filter-btn--active' : ''
-                }`}
-                onClick={() => setFiltroAtivo(ano)}
-              >
-                {ano}
-              </button>
-            ))}
-          </div>
+          {loadingRemote ? (
+            <div className="cmn-noticias-filters cmn-noticias-filters--skeleton" aria-hidden="true">
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <span key={idx} className="cmn-noticias-skeleton__pill" />
+              ))}
+            </div>
+          ) : (
+            <div className="cmn-noticias-filters" role="tablist" aria-label="Filtrar matérias por ano">
+              {filtrosDisponiveis.map((ano) => (
+                <button
+                  key={ano}
+                  type="button"
+                  role="tab"
+                  aria-selected={filtroAtivo === ano}
+                  className={`cmn-noticias-filter-btn ${filtroAtivo === ano ? 'cmn-noticias-filter-btn--active' : ''
+                    }`}
+                  onClick={() => setFiltroAtivo(ano)}
+                >
+                  {ano}
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Grade de Matérias - 3 colunas desktop, 2 tablet, 1 mobile */}
-          {noticiasFiltradas.length > 0 ? (
+          {loadingRemote ? (
+            <div className="cmn-noticias-grid" role="status" aria-label="Carregando matérias">
+              {Array.from({ length: SKELETON_CARD_COUNT }).map((_, idx) => (
+                <div key={idx} className="cmn-noticias-card cmn-noticias-card--skeleton" aria-hidden="true">
+                  <div className="cmn-noticias-skeleton__media" />
+                  <div className="cmn-noticias-card__body">
+                    <div className="cmn-noticias-skeleton__line cmn-noticias-skeleton__line--meta" />
+                    <div className="cmn-noticias-skeleton__line cmn-noticias-skeleton__line--title" />
+                    <div className="cmn-noticias-skeleton__line cmn-noticias-skeleton__line--title-short" />
+                    <div className="cmn-noticias-skeleton__line cmn-noticias-skeleton__line--cta" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : noticiasFiltradas.length > 0 ? (
             <div className="cmn-noticias-grid">
-              {noticiasFiltradas.map((noticia) => {
+              {noticiasFiltradas.map((noticia, idx) => {
                 const showPhoto = Boolean(noticia.imagem) && !brokenImages[noticia.id]
 
                 return (
@@ -481,7 +524,7 @@ export default function Noticias() {
                           src={noticia.imagem}
                           alt={`Imagem da matéria: ${noticia.titulo}`}
                           className="cmn-noticias-card__img"
-                          loading="lazy"
+                          loading={idx < 3 ? 'eager' : 'lazy'}
                           decoding="async"
                           onError={() =>
                             setBrokenImages((prev) => ({ ...prev, [noticia.id]: true }))

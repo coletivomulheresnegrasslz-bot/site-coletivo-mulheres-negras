@@ -13,6 +13,18 @@
 }
 
 /* ============================================================
+   CONTAINER UNIFICADO (Alinhado ao padrão das subpáginas)
+   ============================================================ */
+
+.cmn-page-impacto .cmn-institutional-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 32px;
+  box-sizing: border-box;
+}
+
+/* ============================================================
    ELEMENTOS DE CABEÇALHO E BADGES
    ============================================================ */
 
@@ -594,6 +606,7 @@
   max-width: 900px;
   width: 100%;
   max-height: 92vh;
+  max-height: 92dvh;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -652,6 +665,8 @@
 }
 
 .cmn-cert-modal-img-wrap {
+  flex: 1;
+  min-height: 0;
   padding: 20px;
   display: flex;
   align-items: center;
@@ -666,6 +681,29 @@
   object-fit: contain;
   border-radius: 8px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.cmn-cert-modal-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 40px 24px;
+  text-align: center;
+  color: #554D42;
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.cmn-cert-modal-fallback svg {
+  color: var(--cmn-orange, #E85D04);
+  opacity: 0.75;
+}
+
+.cmn-cert-modal-fallback p {
+  margin: 0;
 }
 
 @keyframes cmnFadeIn {
@@ -786,6 +824,10 @@
    ============================================================ */
 
 @media (min-width: 768px) and (max-width: 1023px) {
+  .cmn-page-impacto .cmn-institutional-container {
+    padding-inline: 24px;
+  }
+
   .cmn-imp-stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -804,6 +846,10 @@
 }
 
 @media (max-width: 767px) {
+  .cmn-page-impacto .cmn-institutional-container {
+    padding-inline: 18px;
+  }
+
   .cmn-imp-stats-grid {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -842,6 +888,33 @@
 
   .cmn-imp-encerramento {
     padding-block: 56px 64px;
+  }
+
+  .cmn-cert-modal-backdrop {
+    padding: 12px;
+  }
+
+  .cmn-cert-modal-box {
+    max-height: 90vh;
+    max-height: 90dvh;
+    border-radius: 14px;
+  }
+
+  .cmn-cert-modal-header {
+    padding: 18px 52px 14px 16px;
+  }
+
+  .cmn-cert-modal-title {
+    font-size: 1.05rem;
+  }
+
+  .cmn-cert-modal-img-wrap {
+    padding: 12px;
+  }
+
+  .cmn-cert-modal-img {
+    max-height: 68vh;
+    max-height: 68dvh;
   }
 }
 

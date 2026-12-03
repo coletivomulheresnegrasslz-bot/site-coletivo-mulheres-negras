@@ -418,9 +418,8 @@ export default function NossoProposito() {
                 onTouchEnd={handleTeamTouchEnd}
               >
                 <div
-                  className={`cmn-prop-equipe__track${
-                    shouldCenterTeamTrack ? ' cmn-prop-equipe__track--centered' : ''
-                  }`}
+                  className={`cmn-prop-equipe__track${shouldCenterTeamTrack ? ' cmn-prop-equipe__track--centered' : ''
+                    }`}
                   style={{ '--team-index': safeTeamIndex }}
                 >
                   {teamMembers.map((member) => {
@@ -468,13 +467,12 @@ export default function NossoProposito() {
                           <span className="cmn-prop-equipe__role">{member.role}</span>
                           <h3 className="cmn-prop-equipe__name">{member.name}</h3>
                           <span
-                            className={`cmn-prop-equipe__nucleo${
-                              member.nucleo === 'Núcleo Gestor'
+                            className={`cmn-prop-equipe__nucleo${member.nucleo === 'Núcleo Gestor'
                                 ? ' cmn-prop-equipe__nucleo--gestor'
                                 : member.nucleo === 'Núcleo Operacional'
                                   ? ' cmn-prop-equipe__nucleo--operacional'
                                   : ''
-                            }`}
+                              }`}
                           >
                             {member.nucleo}
                           </span>
@@ -524,9 +522,8 @@ export default function NossoProposito() {
                       role="tab"
                       aria-selected={safeTeamIndex === idx}
                       aria-label={`Ir para o slide ${idx + 1}`}
-                      className={`cmn-prop-equipe__dot${
-                        safeTeamIndex === idx ? ' cmn-prop-equipe__dot--active' : ''
-                      }`}
+                      className={`cmn-prop-equipe__dot${safeTeamIndex === idx ? ' cmn-prop-equipe__dot--active' : ''
+                        }`}
                       onClick={() => setTeamIndex(idx)}
                     />
                   ))}
@@ -702,7 +699,7 @@ export default function NossoProposito() {
           <div className="cmn-prop-atuacao__themes-section">
             <span className="cmn-prop-atuacao__themes-heading">TEMAS QUE ABORDAMOS NO TERRITÓRIO:</span>
             <ul className="cmn-prop-atuacao__themes-grid">
-              <li>Saúde menstrual</li>
+              <li>Saúde do ciclo menstrual</li>
               <li>Inclusão digital</li>
               <li>Insegurança alimentar</li>
               <li>Acesso à educação e cultura</li>

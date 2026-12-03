@@ -262,10 +262,15 @@
 
   .cmn-footer__brand {
     grid-column: 1 / -1;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
     align-items: center;
-    justify-content: space-between;
     padding-bottom: 16px;
+  }
+
+  .cmn-footer__social {
+    justify-self: start;
   }
 
   .cmn-footer__logo {
@@ -281,6 +286,7 @@
 
 /* Redução de Movimento */
 @media (prefers-reduced-motion: reduce) {
+
   .cmn-footer__link,
   .cmn-footer__social-link,
   .cmn-footer__contact-link {
