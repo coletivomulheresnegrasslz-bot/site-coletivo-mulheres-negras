@@ -8,7 +8,7 @@ import tamborHeroImg from '../assets/projetos/tambor_de_crioula/tambor-rio.jpg'
 import tamborRodaImg from '../assets/projetos/tambor_de_crioula/tambor-de-crioula1.jpeg'
 import tamborDanca2Img from '../assets/projetos/tambor_de_crioula/tambor-de-crioula2.jpg'
 import tamborDanca4Img from '../assets/projetos/tambor_de_crioula/tambor-de-crioula4.jpg'
-import juFundadoraImg from '../assets/projetos/tambor_de_crioula/ju-fundadora-tambor.png'
+import juFundadoraImg from '../assets/projetos/tambor_de_crioula/ju-fundadora-tambor.jpg'
 import videoTambor from '../assets/projetos/tambor_de_crioula/video_tambor.mp4'
 
 import './TamborDeCrioula.css'

@@ -12,6 +12,7 @@ import quintalDebateImg from '../assets/projetos/Quintal cultural/web/quintal-5.
 import quintalCrasAtendimentoImg from '../assets/projetos/Quintal cultural/web/quintal-6.webp'
 import quintalCrasAcaoImg from '../assets/projetos/Quintal cultural/web/quintal-7.webp'
 import quintalMuralImg from '../assets/projetos/Quintal cultural/web/quintal-8.webp'
+import quintalCulturaAcessoImg from '../assets/projetos/Quintal cultural/cultura-acesso.jpg'
 
 import './QuintalCultural.css'
 
@@ -61,11 +62,11 @@ const GALLERY_ITEMS = [
   },
   {
     id: 'quintal-gal-6',
-    src: quintalTeatroImg,
-    alt: 'Apresentação cultural em palco montado sob a mangueira do Quintal Cultural com plateia lotada',
-    tag: 'PALCO COMUNITÁRIO',
-    caption: 'Apresentações artísticas abertas fortalecendo a cena cultural no Coroadinho.',
-    objectPosition: 'center 55%',
+    src: quintalCulturaAcessoImg,
+    alt: 'Plateia de diferentes gerações reunida à noite sob as luzes e a mangueira do Quintal Cultural com a faixa do Coletivo Mulheres Negras da Periferia',
+    tag: 'CULTURA',
+    caption: 'Noites abertas que ampliam o acesso à cultura e celebram a arte no território.',
+    objectPosition: 'center 90%',
   },
 ]
 

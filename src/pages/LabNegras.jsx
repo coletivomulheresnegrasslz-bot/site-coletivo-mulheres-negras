@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { X, ArrowDown, ArrowRight } from 'lucide-react'
+import { X, ArrowDown, ArrowRight, Download, BookOpen } from 'lucide-react'
 import Footer from '../components/Footer'
 
 // Assets do Projeto Lab Negras
@@ -11,6 +11,11 @@ import celebracaoImg from '../assets/projetos/lab-negras/lab2.jpg'
 import formacaoImg from '../assets/projetos/lab-negras/lab1.jpg'
 import equipeImg from '../assets/projetos/lab-negras/labnegras-card.jpg'
 import territorioImg from '../assets/projetos/lab-negras/lab4.jpg'
+import construcaoColetiva1 from '../assets/projetos/lab-negras/Construções coletivas1.jpeg'
+import construcaoColetiva2 from '../assets/projetos/lab-negras/Construções coletivas2.JPG'
+import construcaoColetiva3 from '../assets/projetos/lab-negras/Construções coletivas3.jpeg'
+import construcaoColetiva4 from '../assets/projetos/lab-negras/Construções coletivas4.jpeg'
+import cartilhaLabPdf from '../assets/projetos/lab-negras/Cartilha-LABNEGRAS.pdf'
 
 import './LabNegras.css'
 
@@ -45,6 +50,38 @@ const GALLERY_ITEMS = [
     alt: 'Estandarte do Coletivo Mulheres Negras da Periferia em espaço comunitário tradicional',
     tag: 'TERRITÓRIO',
     caption: 'Espaços comunitários de escuta, acolhimento e valorização ancestral.',
+  },
+]
+
+const CONSTRUCOES_FEATURED_IMAGE = {
+  id: 'lab-construcoes-cartilha',
+  src: construcaoColetiva2,
+  alt: 'Participante sorrindo e segurando exemplar impresso da cartilha Mulheres Periféricas: território, raça, gênero e adaptação climática do Lab Negras',
+  tag: 'CARTILHA LAB NEGRAS',
+  caption: 'Publicação coletiva "Mulheres Periféricas: território, raça, gênero e adaptação climática".',
+}
+
+const CONSTRUCOES_GALLERY_ITEMS = [
+  {
+    id: 'lab-construcoes-1',
+    src: construcaoColetiva1,
+    alt: 'Mulheres integrantes do Lab Negras vestindo saias floridas tradicionais e camisas do projeto diante de ruínas históricas com altar ancestral',
+    tag: 'TERRITÓRIO & ANCESTRALIDADE',
+    caption: 'Soluções coletivas, ancestrais e comunitárias construídas por mulheres negras no território.',
+  },
+  {
+    id: 'lab-construcoes-3',
+    src: construcaoColetiva3,
+    alt: 'Mãos de integrante do Lab Negras segurando imagens sagradas de São Benedito e Pretos Velhos',
+    tag: 'SABERES DE TERREIRO',
+    caption: 'A relação com os terreiros, a espiritualidade e a memória ancestral como força comunitária.',
+  },
+  {
+    id: 'lab-construcoes-4',
+    src: construcaoColetiva4,
+    alt: 'Integrantes do Lab Negras celebrando a cultura popular e ancestral com saias tradicionais ao ar livre',
+    tag: 'CULTURA LOCAL',
+    caption: 'Protagonismo feminino negro e cultura local vivos na formulação de respostas coletivas.',
   },
 ]
 
@@ -170,15 +207,15 @@ export default function LabNegras() {
             {/* Coluna Direita: Parágrafos Editoriais */}
             <div className="cmn-lab-sobre__right">
               <p className="cmn-lab-sobre__paragraph">
-                O Lab Negras é um espaço de formação, pesquisa e troca de conhecimentos que coloca as experiências e saberes de mulheres negras e periféricas no centro dos processos de aprendizagem e construção coletiva.
+                O Lab Negras é um espaço de formação, pesquisa, <strong>produção</strong> e troca de conhecimentos que coloca as experiências e saberes de <strong>mulheres negras</strong>, <strong>periféricas</strong> e <strong>quilombolas</strong> no centro dos processos de aprendizagem e construção coletiva.
               </p>
 
               <p className="cmn-lab-sobre__paragraph">
-                As atividades articulam temas fundamentais como gênero, raça, território, autonomia e justiça social, promovendo reflexão crítica, circulação de saberes e fortalecimento de trajetórias individuais e comunitárias.
+                Seus traços e símbolos expressam a conexão profunda entre as raízes culturais, o território periférico e <strong>quilombola</strong>, e a produção autônoma de conhecimento.
               </p>
 
               <p className="cmn-lab-sobre__paragraph cmn-lab-sobre__paragraph--highlight">
-                Mais do que uma formação pontual, o Lab propõe encontros em que conhecimento acadêmico, saberes comunitários e vivências reais do território dialogam entre si de forma viva e transformadora.
+                Aprofunda o debate sobre gênero, raça, território e justiça climática, fortalecendo a organização coletiva e a participação de mulheres negras em espaços de decisão, por meio de oficinas, encontros e ações ligadas à produtividade, memória e bem-viver.
               </p>
             </div>
           </div>
@@ -261,7 +298,116 @@ export default function LabNegras() {
       </section>
 
       {/* ============================================================
-          5. FAIXA DE EIXOS TEMÁTICOS
+          5. CONSTRUÇÕES COLETIVAS / PRODUÇÕES E CARTILHA
+          ============================================================ */}
+      <section className="cmn-lab-construcoes" aria-label="Construções coletivas e Cartilha do Lab Negras">
+        <div className="cmn-institutional-container">
+          {/* Cabeçalho Editorial da Seção */}
+          <div className="cmn-lab-construcoes__header">
+            <span className="cmn-lab-badge">CONSTRUÇÕES COLETIVAS</span>
+            <h2 className="cmn-lab-construcoes__title">
+              Produções que nascem do território.
+            </h2>
+            <p className="cmn-lab-construcoes__intro">
+              Para além das oficinas e rodas de formação, o Lab Negras materializa o saber produzido em conjunto por meio de publicações, registros e materiais educativos construídos coletivamente.
+            </p>
+          </div>
+
+          {/* Card Único Unificado: Texto + Botão à Esquerda e Foto da Cartilha Integrada à Direita */}
+          <article className="cmn-lab-cartilha-showcase" aria-label="Cartilha Lab Negras para download">
+            <div className="cmn-lab-cartilha-showcase__body">
+              <div className="cmn-lab-cartilha-card__header">
+                <span className="cmn-lab-cartilha-card__icon" aria-hidden="true">
+                  <BookOpen size={18} />
+                </span>
+                <span className="cmn-lab-cartilha-card__eyebrow">
+                  PUBLICAÇÃO • CARTILHA LAB NEGRAS
+                </span>
+              </div>
+
+              <h3 className="cmn-lab-cartilha-card__title">
+                Mulheres Periféricas: território, raça, gênero e adaptação climática
+              </h3>
+
+              <p className="cmn-lab-cartilha-card__text">
+                A cartilha destaca como mulheres negras constroem soluções coletivas, ancestrais e comunitárias (incluindo a relação com os terreiros e a cultura local) para enfrentar desigualdades socioambientais, valorizando o protagonismo feminino negro e as vivências periféricas na formulação de respostas e políticas públicas.
+              </p>
+
+              <div className="cmn-lab-cartilha-card__actions">
+                <a
+                  href={cartilhaLabPdf}
+                  download="Cartilha-LABNEGRAS.pdf"
+                  className="cmn-lab-cartilha-card__btn"
+                  aria-label="Baixar a Cartilha Lab Negras em formato PDF"
+                >
+                  <Download size={17} className="cmn-lab-cartilha-card__btn-icon" aria-hidden="true" />
+                  <span>BAIXAR CARTILHA (PDF)</span>
+                </a>
+                <span className="cmn-lab-cartilha-card__meta">Arquivo PDF • 12,6 MB</span>
+              </div>
+            </div>
+
+            <div
+              className="cmn-lab-cartilha-showcase__media"
+              onClick={() => setActiveImage(CONSTRUCOES_FEATURED_IMAGE)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  setActiveImage(CONSTRUCOES_FEATURED_IMAGE)
+                }
+              }}
+              aria-label={`Ampliar imagem: ${CONSTRUCOES_FEATURED_IMAGE.tag}`}
+            >
+              <img
+                src={CONSTRUCOES_FEATURED_IMAGE.src}
+                alt={CONSTRUCOES_FEATURED_IMAGE.alt}
+                className="cmn-lab-cartilha-showcase__img"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </article>
+
+          {/* Galeria Complementar: 3 Registros de Construções Coletivas */}
+          <div className="cmn-lab-construcoes__gallery">
+            {CONSTRUCOES_GALLERY_ITEMS.map((item) => (
+              <div
+                key={item.id}
+                className="cmn-lab-construcoes__gallery-item"
+                onClick={() => setActiveImage(item)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    setActiveImage(item)
+                  }
+                }}
+                aria-label={`Ampliar imagem: ${item.tag}`}
+              >
+                <div className="cmn-lab-construcoes__gallery-wrap">
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    className="cmn-lab-construcoes__gallery-img"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="cmn-lab-construcoes__caption-box">
+                  <span className="cmn-lab-construcoes__tag">{item.tag}</span>
+                  <p className="cmn-lab-construcoes__caption-text">{item.caption}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          6. FAIXA DE EIXOS TEMÁTICOS
           ============================================================ */}
       <section className="cmn-lab-faixa" aria-label="Eixos temáticos do Lab Negras">
         <div className="cmn-institutional-container">

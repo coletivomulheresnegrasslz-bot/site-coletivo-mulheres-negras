@@ -63,8 +63,8 @@ const PARTNERS = [
   },
   {
     id: 'perifa-connection',
-    name: 'Perifa Connection',
-    label: 'Perifa Connection',
+    name: 'PerifaConnection',
+    label: 'PerifaConnection',
     logo: perifaConnection,
     height: 36,
   },

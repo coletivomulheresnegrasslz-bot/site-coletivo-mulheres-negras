@@ -463,7 +463,322 @@
 }
 
 /* ============================================================
-   5. FAIXA DE EIXOS TEMÁTICOS
+   5. CONSTRUÇÕES COLETIVAS / PRODUÇÕES E CARTILHA
+   ============================================================ */
+
+.cmn-lab-construcoes {
+  position: relative;
+  width: 100%;
+  padding-block: clamp(64px, 7vw, 96px);
+  background-color: var(--cmn-offwhite, #F8F1E5);
+  border-bottom: 1px solid rgba(232, 93, 4, 0.1);
+}
+
+.cmn-lab-construcoes__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 745px;
+  margin-bottom: clamp(24px, 3vw, 32px);
+}
+
+.cmn-lab-construcoes__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 14px 0;
+  text-align: left;
+}
+
+.cmn-lab-construcoes__intro {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: clamp(1rem, 1.15vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: #353028;
+  margin: 0;
+  text-align: left;
+}
+
+.cmn-lab-cartilha-showcase {
+  width: 100%;
+  min-height: 400px;
+  display: grid;
+  grid-template-columns: minmax(0, 745px) clamp(310px, 33%, 395px);
+  justify-content: space-between;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: stretch;
+}
+
+.cmn-lab-cartilha-showcase__body {
+  padding: clamp(24px, 2.8vw, 34px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(232, 93, 4, 0.16);
+  border-left: 4px solid var(--cmn-orange, #E85D04);
+  border-radius: 16px;
+  box-shadow: 0 14px 36px rgba(21, 19, 15, 0.07);
+}
+
+.cmn-lab-cartilha-card__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cmn-lab-cartilha-card__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background-color: rgba(232, 93, 4, 0.1);
+  color: var(--cmn-orange, #E85D04);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cmn-lab-cartilha-card__eyebrow {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #C84B04;
+}
+
+.cmn-lab-cartilha-card__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(1.3rem, 1.85vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--cmn-dark, #15130F);
+  margin: 0 0 16px 0;
+  text-align: left;
+}
+
+.cmn-lab-cartilha-card__text {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: clamp(0.98rem, 1.08vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.68;
+  color: #353028;
+  margin: 0 0 28px 0;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: none;
+}
+
+.cmn-lab-cartilha-card__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  width: 100%;
+}
+
+.cmn-lab-cartilha-card__btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background-color: var(--cmn-yellow-main, #F2B705);
+  background-image: linear-gradient(135deg, #F6C31D 0%, #F2B705 100%);
+  color: #383127;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 243, 209, 0.55);
+  box-shadow:
+    0 4px 14px rgba(242, 183, 5, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.25s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1)),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cmn-lab-cartilha-card__btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.32) 50%,
+      transparent 80%);
+  transform: translateX(-130%);
+  transition: transform 0.6s var(--ease-smooth, cubic-bezier(0.4, 0, 0.2, 1));
+  pointer-events: none;
+}
+
+.cmn-lab-cartilha-card__btn:hover {
+  background-color: #E5AC00;
+  background-image: linear-gradient(135deg, #FACB2E 0%, #E8AF00 100%);
+  color: #383127;
+  border-color: rgba(255, 248, 224, 0.8);
+  transform: translateY(-1.5px);
+  box-shadow:
+    0 6px 18px rgba(242, 183, 5, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.cmn-lab-cartilha-card__btn:hover::before {
+  transform: translateX(130%);
+}
+
+.cmn-lab-cartilha-card__btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.cmn-lab-cartilha-card__btn:focus-visible {
+  outline: 2px solid var(--cmn-orange, #E85D04);
+  outline-offset: 3px;
+}
+
+.cmn-lab-cartilha-card__btn-icon,
+.cmn-lab-cartilha-card__btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.cmn-lab-cartilha-card__btn-icon {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.cmn-lab-cartilha-card__btn:hover .cmn-lab-cartilha-card__btn-icon {
+  transform: translateY(1px);
+}
+
+.cmn-lab-cartilha-card__meta {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cmn-text-subtle, #756D60);
+}
+
+.cmn-lab-cartilha-showcase__media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #241F18;
+  border: 1px solid rgba(232, 93, 4, 0.18);
+  box-shadow: 0 14px 36px rgba(21, 19, 15, 0.11);
+  outline: none;
+}
+
+.cmn-lab-cartilha-showcase__media:focus-visible,
+.cmn-lab-construcoes__gallery-item:focus-visible {
+  box-shadow: 0 0 0 3px var(--cmn-orange, #E85D04);
+}
+
+.cmn-lab-cartilha-showcase__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 68%;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.cmn-lab-cartilha-showcase__media:hover .cmn-lab-cartilha-showcase__img {
+  transform: scale(1.03);
+}
+
+.cmn-lab-construcoes__gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 28px);
+  margin-top: clamp(32px, 4vw, 48px);
+  width: 100%;
+}
+
+.cmn-lab-construcoes__gallery-item {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  border-radius: 12px;
+  background: transparent;
+  outline: none;
+  transition: transform 0.3s ease;
+}
+
+.cmn-lab-construcoes__gallery-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(232, 93, 4, 0.16);
+  box-shadow: 0 8px 24px rgba(21, 19, 15, 0.08);
+}
+
+.cmn-lab-construcoes__gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.cmn-lab-construcoes__gallery-item:hover .cmn-lab-construcoes__gallery-img {
+  transform: scale(1.03);
+}
+
+.cmn-lab-construcoes__caption-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12px 4px 4px 4px;
+}
+
+.cmn-lab-construcoes__tag {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cmn-orange, #E85D04);
+  margin-bottom: 4px;
+}
+
+.cmn-lab-construcoes__caption-text {
+  font-family: var(--font-body, 'Raleway', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #4A4237;
+  margin: 0;
+  text-align: left;
+}
+
+/* ============================================================
+   6. FAIXA DE EIXOS TEMÁTICOS
    ============================================================ */
 
 .cmn-lab-faixa {
@@ -831,6 +1146,22 @@
   }
 }
 
+@media (max-width: 900px) {
+  .cmn-lab-cartilha-showcase {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .cmn-lab-cartilha-showcase__media {
+    order: -1;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+    max-height: 460px;
+  }
+}
+
 @media (max-width: 768px) {
   .cmn-page-lab-negras .cmn-institutional-container {
     padding-inline: 20px;
@@ -847,6 +1178,17 @@
   .cmn-lab-formacao__grid {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+
+  .cmn-lab-construcoes__gallery {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .cmn-lab-construcoes__intro,
+  .cmn-lab-cartilha-card__text {
+    text-align: left;
   }
 
   /* Em mobile, texto primeiro, imagem depois */
@@ -887,6 +1229,14 @@
   }
 }
 
+@media (max-width: 480px) {
+  .cmn-lab-cartilha-card__btn {
+    width: 100%;
+    padding: 13px 18px;
+    font-size: 0.78rem;
+  }
+}
+
 /* Justificação editorial dos textos da subpágina */
 .cmn-lab-hero__lead,
 .cmn-lab-hero__desc,
@@ -900,6 +1250,15 @@
   text-align: justify;
   text-justify: inter-word;
   hyphens: auto;
+}
+
+.cmn-lab-sobre__paragraph strong {
+  font-weight: 700;
+  hyphens: none;
+  -webkit-hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: nowrap;
 }
 
 .cmn-lab-cta__text {

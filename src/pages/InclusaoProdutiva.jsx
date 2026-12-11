@@ -5,10 +5,11 @@ import Footer from '../components/Footer'
 
 // Assets do Projeto Inclusão Produtiva
 import inclusaoHeroImg from '../assets/projetos/inclusao-produtiva/inclusao3.jpg'
-import inclusaoFormacaoImg from '../assets/projetos/inclusao-produtiva/inclusao1.JPG'
-import inclusaoManequinsImg from '../assets/projetos/inclusao-produtiva/inclusao2.JPG'
-import inclusaoPraticaImg from '../assets/projetos/inclusao-produtiva/inclusao4.JPG'
-import fotosFinal1Img from '../assets/projetos/inclusao-produtiva/fotos-finalpag1.jpg'
+import cursoEscritorioImg from '../assets/projetos/inclusao-produtiva/CURSO AUXILIAR DE ESCRITORIO.jpg'
+import barbeiroImg from '../assets/projetos/inclusao-produtiva/barbeiro.jpeg'
+import culinariaImg from '../assets/projetos/inclusao-produtiva/culinaria.PNG'
+import inclusaoCosturaImg from '../assets/projetos/inclusao-produtiva/inclusao4.JPG'
+import conclusaoCursoTrancaImg from '../assets/projetos/inclusao-produtiva/conclusão-curso-tranca.jpg'
 import fotosFinal2Img from '../assets/projetos/inclusao-produtiva/fotos-finalpag2.jpg'
 
 import './InclusaoProdutiva.css'
@@ -19,24 +20,27 @@ import './InclusaoProdutiva.css'
 const GALLERY_ITEMS = [
   {
     id: 'inclusao-gal-1',
-    src: inclusaoFormacaoImg,
-    alt: 'Mulheres em sala de aula participando de formação teórica e prática sobre tranças e identidade',
-    tag: 'FORMAÇÃO',
-    caption: 'Conhecimento construído coletivamente.',
+    src: culinariaImg,
+    alt: 'Instrutor e participantes em oficina prática de culinária preparando receitas na cozinha',
+    tag: 'CULINÁRIA',
+    caption: 'Oficinas práticas de culinária voltadas à autonomia e geração de renda.',
+    objectPosition: 'center 62%',
   },
   {
     id: 'inclusao-gal-2',
-    src: inclusaoManequinsImg,
-    alt: 'Participantes praticando técnicas de trançado em manequins na sala de capacitação',
-    tag: 'PRÁTICA',
-    caption: 'Aprendizado aplicado ao desenvolvimento de habilidades.',
+    src: inclusaoCosturaImg,
+    alt: 'Mulheres da comunidade em oficina prática de costura e artesanato com máquina de costura',
+    tag: 'COSTURA',
+    caption: 'Oficinas práticas de costura e produção de peças artesanais.',
+    objectPosition: 'center 35%',
   },
   {
     id: 'inclusao-gal-3',
-    src: fotosFinal1Img,
-    alt: 'Educadora e participantes em roda formativa e vivência prática no quintal da Casa das Pretas',
-    tag: 'TROCA',
-    caption: 'Experiências e saberes compartilhados entre mulheres.',
+    src: conclusaoCursoTrancaImg,
+    alt: 'Alunas e equipe do Coletivo exibindo certificados na conclusão do curso de tranças diante do mural da Casa das Pretas',
+    tag: 'CERTIFICAÇÃO',
+    caption: 'Conclusão do curso de tranças celebrando conquistas e novos caminhos.',
+    objectPosition: 'center',
   },
   {
     id: 'inclusao-gal-4',
@@ -44,6 +48,7 @@ const GALLERY_ITEMS = [
     alt: 'Grupo de alunas exibindo bolsas e peças artesanais produzidas durante a oficina de costura',
     tag: 'AUTONOMIA',
     caption: 'Ferramentas para fortalecer trajetórias e possibilidades de renda.',
+    objectPosition: 'center',
   },
 ]
 
@@ -194,9 +199,10 @@ export default function InclusaoProdutiva() {
             <div className="cmn-inclusao-formacao__media-col">
               <div className="cmn-inclusao-formacao__image-frame">
                 <img
-                  src={inclusaoFormacaoImg}
-                  alt="Educadora no quadro orientando participantes em sala de aula de capacitação"
+                  src={cursoEscritorioImg}
+                  alt="Turma reunida em sala durante o Curso de Auxiliar de Escritório com educadora, notebook e projeção"
                   className="cmn-inclusao-formacao__image"
+                  style={{ objectPosition: 'center 72%' }}
                   loading="lazy"
                 />
               </div>
@@ -249,9 +255,10 @@ export default function InclusaoProdutiva() {
             <div className="cmn-inclusao-pratica__media-col">
               <div className="cmn-inclusao-pratica__image-frame">
                 <img
-                  src={inclusaoPraticaImg}
-                  alt="Mulheres da comunidade em oficina prática de costura e artesanato com máquina de costura"
+                  src={barbeiroImg}
+                  alt="Oficina prática de barbearia com instrutor orientando técnicas de corte ao ar livre na Casa das Pretas"
                   className="cmn-inclusao-pratica__image"
+                  style={{ objectPosition: 'center 42%' }}
                   loading="lazy"
                 />
               </div>
@@ -313,6 +320,7 @@ export default function InclusaoProdutiva() {
                       src={item.src}
                       alt={item.alt}
                       className="cmn-inclusao-galeria__img"
+                      style={{ objectPosition: item.objectPosition }}
                       loading="lazy"
                     />
                   </div>

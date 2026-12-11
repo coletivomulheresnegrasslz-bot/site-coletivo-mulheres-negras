@@ -7,6 +7,7 @@ import Footer from '../components/Footer'
 import aprendizadoImg from '../assets/projetos/pretoteca/aprendizado.jpg'
 import pretoteca2Img from '../assets/projetos/pretoteca/pretoteca2.jpg'
 import leituraImg from '../assets/projetos/pretoteca/leitura.jpg'
+import mediacaoLeituraImg from '../assets/projetos/pretoteca/mediação-leitura.png'
 import culturaImg from '../assets/projetos/pretoteca/cultura.jpg'
 import atividadesImg from '../assets/projetos/pretoteca/atividades.jpg'
 import pretoteca1Img from '../assets/projetos/pretoteca/pretoteca1.jpg'
@@ -33,10 +34,10 @@ const GALLERY_ITEMS = [
   },
   {
     id: 'pretoteca-gal-3',
-    src: leituraImg,
-    alt: 'Estudante compenetrado lendo livro ilustrado com personagens negros',
-    tag: 'LEITURA INDIVIDUAL',
-    caption: 'Crianças se reconhecendo nas páginas e nas narrativas.',
+    src: mediacaoLeituraImg,
+    alt: 'Espaço de mediação de leitura com livros infantis afro-brasileiros, globo e cartaz COP das Crianças',
+    tag: 'MEDIAÇÃO DE LEITURA',
+    caption: 'Mediação de leitura que desperta diálogo, criatividade e protagonismo infantil.',
   },
   {
     id: 'pretoteca-gal-4',
