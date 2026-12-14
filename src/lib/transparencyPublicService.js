@@ -30,6 +30,11 @@ export const TRANSPARENCY_CATEGORIES = [
     number: '04',
     title: 'Balanços e demonstrativos contábeis',
   },
+  {
+    id: 'publicacoes-e-editais',
+    number: '05',
+    title: 'Publicações e editais',
+  },
 ]
 
 const ALLOWED_CATEGORY_IDS = new Set(
@@ -243,15 +248,22 @@ export function mapTransparencyDocumentRow(row) {
   }
 }
 
-export function groupTransparencyDocumentsByCategory(documents) {
+export function groupTransparencyDocumentsByCategory(
+  documents,
+  { includeEmpty = true } = {}
+) {
   const safeDocs = Array.isArray(documents) ? documents : []
 
-  return TRANSPARENCY_CATEGORIES.map((category) => ({
+  const grouped = TRANSPARENCY_CATEGORIES.map((category) => ({
     ...category,
     documents: sortTransparencyDocuments(
       safeDocs.filter((doc) => doc?.category === category.id)
     ),
   }))
+
+  return includeEmpty
+    ? grouped
+    : grouped.filter((category) => category.documents.length > 0)
 }
 
 /**

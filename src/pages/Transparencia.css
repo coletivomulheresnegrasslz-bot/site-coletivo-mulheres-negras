@@ -287,7 +287,7 @@
   min-width: 0;
 }
 
-.cmn-transp-category__empty,
+.cmn-transp-docs__empty,
 .cmn-transp-category__loading {
   font-family: var(--font-body, 'Raleway', sans-serif);
   font-size: 0.96rem;

@@ -83,8 +83,8 @@ export default function Transparencia() {
     setReloadCount((current) => current + 1)
   }
 
-  const categorizedDocuments = useMemo(
-    () => groupTransparencyDocumentsByCategory(documents),
+  const visibleCategories = useMemo(
+    () => groupTransparencyDocumentsByCategory(documents, { includeEmpty: false }),
     [documents]
   )
 
@@ -254,35 +254,28 @@ export default function Transparencia() {
             </div>
           )}
 
-          <div
-            className="cmn-transp-categories"
-            aria-busy={loadStatus === 'loading'}
-          >
-            {categorizedDocuments.map((category) => (
-              <section
-                key={category.id}
-                className="cmn-transp-category"
-                aria-labelledby={`cat-heading-${category.id}`}
-              >
-                <div className="cmn-transp-category__header">
-                  <span className="cmn-transp-category__num" aria-hidden="true">
-                    {category.number}
-                  </span>
-                  <h3 id={`cat-heading-${category.id}`} className="cmn-transp-category__title">
-                    {category.title}
-                  </h3>
-                </div>
+          {loadStatus === 'loading' ? (
+            <p className="cmn-transp-category__loading" role="status" aria-busy="true">
+              Carregando documentos...
+            </p>
+          ) : loadStatus === 'ready' && visibleCategories.length > 0 ? (
+            <div className="cmn-transp-categories">
+              {visibleCategories.map((category) => (
+                <section
+                  key={category.id}
+                  className="cmn-transp-category"
+                  aria-labelledby={`cat-heading-${category.id}`}
+                >
+                  <div className="cmn-transp-category__header">
+                    <span className="cmn-transp-category__num" aria-hidden="true">
+                      {category.number}
+                    </span>
+                    <h3 id={`cat-heading-${category.id}`} className="cmn-transp-category__title">
+                      {category.title}
+                    </h3>
+                  </div>
 
-                <div className="cmn-transp-category__body">
-                  {loadStatus === 'loading' ? (
-                    <p className="cmn-transp-category__loading" role="status">
-                      Carregando documentos...
-                    </p>
-                  ) : loadStatus === 'error' || loadStatus === 'unavailable' ? (
-                    <p className="cmn-transp-category__empty">
-                      Consulta temporariamente indisponível.
-                    </p>
-                  ) : category.documents.length > 0 ? (
+                  <div className="cmn-transp-category__body">
                     <ul className="cmn-transp-doc-list">
                       {category.documents.map((doc) => {
                         const isViewing = signingKey === `${doc.id}:view`
@@ -341,15 +334,15 @@ export default function Transparencia() {
                         )
                       })}
                     </ul>
-                  ) : (
-                    <p className="cmn-transp-category__empty">
-                      Nenhum documento publicado nesta categoria no momento.
-                    </p>
-                  )}
-                </div>
-              </section>
-            ))}
-          </div>
+                  </div>
+                </section>
+              ))}
+            </div>
+          ) : loadStatus === 'ready' ? (
+            <p className="cmn-transp-docs__empty" role="status">
+              Nenhum documento oficial publicado até o momento.
+            </p>
+          ) : null}
         </div>
       </section>
 
