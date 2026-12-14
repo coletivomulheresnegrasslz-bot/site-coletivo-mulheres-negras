@@ -966,7 +966,6 @@
   gap: var(--team-gap);
   transform: translateX(calc(-1 * var(--team-index, 0) * (100% + var(--team-gap)) / var(--team-visible)));
   transition: transform 0.45s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1));
-  will-change: transform;
 }
 
 .cmn-prop-equipe__track--centered {
@@ -995,12 +994,14 @@
 .cmn-prop-equipe__photo-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 4.3;
+  aspect-ratio: 40 / 43;
   background-color: #F4EFE6;
   overflow: hidden;
 }
 
 .cmn-prop-equipe__photo {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;

@@ -185,6 +185,7 @@
   text-decoration: none;
   padding: 13px 24px;
   border-radius: 6px;
+  cursor: pointer;
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
@@ -389,13 +390,135 @@
 }
 
 /* ============================================================
+   MODAL DE VÍDEO INSTITUCIONAL
+   ============================================================ */
+
+.cmn-hero-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: rgba(15, 12, 8, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 32px);
+  animation: cmnHeroModalFadeIn 0.22s ease-out forwards;
+}
+
+.cmn-hero-modal__dialog {
+  width: 100%;
+  max-width: 960px;
+  background-color: #15130F;
+  border: 1px solid rgba(242, 183, 5, 0.24);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  animation: cmnHeroModalScaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cmn-hero-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px 12px 20px;
+  background-color: #1C1813;
+  border-bottom: 1px solid rgba(248, 241, 229, 0.08);
+}
+
+.cmn-hero-modal__title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cmn-yellow-main, #F2B705);
+}
+
+.cmn-hero-modal__close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(248, 241, 229, 0.16);
+  background-color: rgba(248, 241, 229, 0.06);
+  color: var(--cmn-offwhite, #F8F1E5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.cmn-hero-modal__close:hover {
+  background-color: var(--cmn-orange, #E85D04);
+  border-color: var(--cmn-orange, #E85D04);
+  color: #FFFFFF;
+}
+
+.cmn-hero-modal__close:focus-visible {
+  outline: 2px solid var(--cmn-yellow-main, #F2B705);
+  outline-offset: 2px;
+}
+
+.cmn-hero-modal__player-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 80vh;
+  background-color: #0D0B09;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cmn-hero-modal__video {
+  width: 100%;
+  height: 100%;
+  max-height: 80vh;
+  display: block;
+  object-fit: contain;
+  background-color: #0D0B09;
+}
+
+@keyframes cmnHeroModalFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cmnHeroModalScaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================================================
    ACESSIBILIDADE / PREFERS-REDUCED-MOTION
    ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
 
   .cmn-btn,
-  .cmn-btn__icon {
+  .cmn-btn__icon,
+  .cmn-hero-modal,
+  .cmn-hero-modal__dialog,
+  .cmn-hero-modal__close {
     transition: none !important;
+    animation: none !important;
   }
 }

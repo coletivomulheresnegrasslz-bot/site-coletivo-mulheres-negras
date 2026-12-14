@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Play } from 'lucide-react'
+import { ArrowRight, Play, X } from 'lucide-react'
 import { prefetchRoute } from '../routeLoaders'
 import './Hero.css'
 
@@ -16,7 +16,10 @@ import './Hero.css'
  */
 export default function Hero() {
   const videoRef = useRef(null)
+  const modalVideoRef = useRef(null)
+  const closeButtonRef = useRef(null)
   const [isVideoPlaying, setIsVideoPlaying] = useState(false)
+  const [isModalOpen, setIsModalOpen] = useState(false)
   const [videoSrc] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches
       ? '/home-mobile.mp4'
@@ -72,6 +75,52 @@ export default function Hero() {
       document.removeEventListener('visibilitychange', handleVisibilityChange)
     }
   }, [videoSrc])
+
+  useEffect(() => {
+    if (!isModalOpen) return undefined
+
+    const bgVideo = videoRef.current
+    if (bgVideo && !bgVideo.paused) {
+      bgVideo.pause()
+    }
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeButtonRef.current?.focus({ preventScroll: true })
+
+    const modalVideo = modalVideoRef.current
+    if (modalVideo) {
+      const playPromise = modalVideo.play()
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          modalVideo.muted = true
+          modalVideo.play().catch(() => { })
+        })
+      }
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsModalOpen(false)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+      if (modalVideo) {
+        modalVideo.pause()
+      }
+      if (bgVideo && bgVideo.paused) {
+        const resumePromise = bgVideo.play()
+        if (resumePromise && typeof resumePromise.catch === 'function') {
+          resumePromise.catch(() => { })
+        }
+      }
+    }
+  }, [isModalOpen])
 
   return (
     <section id="inicio" className="cmn-hero" aria-label="Apresentação Institucional">
@@ -141,6 +190,7 @@ export default function Hero() {
               type="button"
               className="cmn-btn cmn-btn--secondary"
               aria-label="Assista ao vídeo institucional"
+              onClick={() => setIsModalOpen(true)}
             >
               <Play className="cmn-btn__play-icon" aria-hidden="true" />
               <span>Assista ao Vídeo</span>
@@ -148,6 +198,49 @@ export default function Hero() {
           </div>
         </div>
       </div>
+
+      {isModalOpen && (
+        <div
+          className="cmn-hero-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Vídeo institucional do Coletivo Mulheres Negras da Periferia"
+          onClick={() => setIsModalOpen(false)}
+        >
+          <div
+            className="cmn-hero-modal__dialog"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="cmn-hero-modal__header">
+              <span className="cmn-hero-modal__title">
+                Coletivo Mulheres Negras da Periferia
+              </span>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                className="cmn-hero-modal__close"
+                aria-label="Fechar vídeo institucional"
+                onClick={() => setIsModalOpen(false)}
+              >
+                <X size={20} aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="cmn-hero-modal__player-wrap">
+              <video
+                ref={modalVideoRef}
+                src={videoSrc}
+                poster="/home-poster.webp"
+                className="cmn-hero-modal__video"
+                controls
+                autoPlay
+                playsInline
+                preload="auto"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

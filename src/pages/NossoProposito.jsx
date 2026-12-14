@@ -96,6 +96,41 @@ const FALLBACK_TEAM_MEMBERS = [
   },
 ]
 
+function normalizePersonName(value) {
+  if (typeof value !== 'string') return ''
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+const LOCAL_TEAM_PHOTO_BY_NAME = [
+  { keywords: ['flavia', 'leticia'], photo: fotoLeticia },
+  { keywords: ['juliana'], photo: fotoJuliana },
+  { keywords: ['julianna'], photo: fotoJuliana },
+  { keywords: ['meirivania'], photo: fotoMeirivania },
+  { keywords: ['ingrid'], photo: fotoIngrid },
+  { keywords: ['jessica'], photo: fotoJessica },
+  { keywords: ['larissa'], photo: fotoLarissa },
+  { keywords: ['joao', 'victor'], photo: fotoJoaoVictor },
+  { keywords: ['marise'], photo: fotoMarise },
+  { keywords: ['sara', 'emilly'], photo: fotoSara },
+]
+
+function resolveLocalTeamPhoto(member) {
+  const normalized = normalizePersonName(member?.name)
+  if (!normalized) return null
+
+  const match = LOCAL_TEAM_PHOTO_BY_NAME.find((entry) =>
+    entry.keywords.every((keyword) => normalized.includes(keyword))
+  )
+
+  return match ? match.photo : null
+}
+
 function getVisibleTeamCards() {
   if (typeof window === 'undefined') return 3
   if (window.innerWidth <= 600) return 1
@@ -423,18 +458,24 @@ export default function NossoProposito() {
                   style={{ '--team-index': safeTeamIndex }}
                 >
                   {teamMembers.map((member) => {
+                    const localFallbackPhoto = resolveLocalTeamPhoto(member)
+                    const candidatePhotos = [
+                      member.photo,
+                      member.fallbackPhoto,
+                      localFallbackPhoto,
+                    ].filter((src, idx, arr) => Boolean(src) && arr.indexOf(src) === idx)
+
                     const activePhoto =
-                      member.photo && !failedTeamPhotos[member.photo]
-                        ? member.photo
-                        : member.fallbackPhoto && !failedTeamPhotos[member.fallbackPhoto]
-                          ? member.fallbackPhoto
-                          : null
+                      candidatePhotos.find(
+                        (src) => !failedTeamPhotos[`${member.id}:${src}`]
+                      ) || null
 
                     return (
                       <article key={member.id} className="cmn-prop-equipe__card">
                         <div className="cmn-prop-equipe__photo-wrap">
                           {activePhoto ? (
                             <img
+                              key={activePhoto}
                               src={activePhoto}
                               alt={`${member.name} - ${member.role}`}
                               className="cmn-prop-equipe__photo"
@@ -442,15 +483,16 @@ export default function NossoProposito() {
                                 objectPosition:
                                   member.objectPosition || DEFAULT_TEAM_PHOTO_POSITION,
                               }}
-                              loading="lazy"
-                              decoding="async"
-                              onError={() =>
+                              loading="eager"
+                              decoding="auto"
+                              onError={() => {
+                                const failureKey = `${member.id}:${activePhoto}`
                                 setFailedTeamPhotos((prev) =>
-                                  prev[activePhoto]
+                                  prev[failureKey]
                                     ? prev
-                                    : { ...prev, [activePhoto]: true }
+                                    : { ...prev, [failureKey]: true }
                                 )
-                              }
+                              }}
                             />
                           ) : (
                             <div
@@ -468,10 +510,10 @@ export default function NossoProposito() {
                           <h3 className="cmn-prop-equipe__name">{member.name}</h3>
                           <span
                             className={`cmn-prop-equipe__nucleo${member.nucleo === 'Núcleo Gestor'
-                                ? ' cmn-prop-equipe__nucleo--gestor'
-                                : member.nucleo === 'Núcleo Operacional'
-                                  ? ' cmn-prop-equipe__nucleo--operacional'
-                                  : ''
+                              ? ' cmn-prop-equipe__nucleo--gestor'
+                              : member.nucleo === 'Núcleo Operacional'
+                                ? ' cmn-prop-equipe__nucleo--operacional'
+                                : ''
                               }`}
                           >
                             {member.nucleo}
